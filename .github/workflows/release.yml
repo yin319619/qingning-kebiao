@@ -32,11 +32,16 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
-
       - name: Install Android platform and build-tools
-        run: sdkmanager "platforms;android-35" "build-tools;34.0.0"
+        run: |
+          set -euo pipefail
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$SDKMANAGER" ]; then
+            SDKMANAGER="$(find "$ANDROID_HOME/cmdline-tools" -name sdkmanager -type f | head -n 1)"
+          fi
+          echo "Using sdkmanager: $SDKMANAGER"
+          yes | "$SDKMANAGER" --licenses >/dev/null || true
+          "$SDKMANAGER" "platforms;android-35" "build-tools;34.0.0"
 
       - name: Decode signing keystore
         env:
@@ -53,15 +58,17 @@ jobs:
 
       - name: Build signed APK
         env:
-          ANDROID_BUILD_TOOLS: ${{ env.ANDROID_HOME }}/build-tools/34.0.0
-          ANDROID_PLATFORM_JAR: ${{ env.ANDROID_HOME }}/platforms/android-35/android.jar
-          JAVAC: ${{ env.JAVA_HOME }}/bin/javac
           KEYSTORE: ../qingning.keystore
           KS_PASS: ${{ secrets.KS_PASS }}
           KS_ALIAS: ${{ secrets.KS_ALIAS }}
           SKIP_WEB_BUILD: '1'
         run: |
           set -euo pipefail
+          export ANDROID_BUILD_TOOLS="$ANDROID_HOME/build-tools/34.0.0"
+          export ANDROID_PLATFORM_JAR="$ANDROID_HOME/platforms/android-35/android.jar"
+          export JAVAC="$JAVA_HOME/bin/javac"
+          echo "ANDROID_HOME=$ANDROID_HOME JAVA_HOME=$JAVA_HOME"
+          ls -d "$ANDROID_BUILD_TOOLS" "$ANDROID_PLATFORM_JAR"
           TAG="${{ github.event.inputs.tag || github.ref_name }}"
           VERSION_NAME="${TAG#v}"
           IFS=. read -r MAJ MIN PATCH_RAW <<< "$VERSION_NAME"

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widgetNextRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@drawable/widget_bg"
+    android:padding="12dp">
+    <TextView
+        android:id="@+id/widgetNextTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="下一节课"
+        android:textSize="13sp"
+        android:textStyle="bold"
+        android:textColor="#1E9E76"
+        android:singleLine="true"
+        android:ellipsize="end" />
+    <TextView
+        android:id="@+id/widgetNextName"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="5dp"
+        android:text="打开青柠课表同步课表"
+        android:textSize="15sp"
+        android:textStyle="bold"
+        android:textColor="#173A30"
+        android:maxLines="2"
+        android:ellipsize="end" />
+    <TextView
+        android:id="@+id/widgetNextDetail"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="3dp"
+        android:textSize="11sp"
+        android:textColor="#3E5C52"
+        android:singleLine="true"
+        android:ellipsize="end" />
+    <TextView
+        android:id="@+id/widgetNextCount"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="3dp"
+        android:textSize="11sp"
+        android:textStyle="bold"
+        android:textColor="#1E9E76"
+        android:singleLine="true"
+        android:ellipsize="end" />
+</LinearLayout>

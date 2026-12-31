@@ -16,7 +16,7 @@
   --xxdm    学校代码（烟台南山学院 = 12332，默认）
   --term    学年学期代码，如 20260 = 2026-2027 学年第 1 学期（默认 20260）
   --weeks   只抓指定周次，如 1-18
-  --inject  把抓到的课表写进指定的「青柠课表.html」（更新其中内嵌的 DEFAULT_COURSES）
+  --inject  把抓到的课表写进指定的 web/index.html 本地副本（仅本机使用，勿提交真实课表）
   --out     输出 JSON 路径（默认 timetable.json）
 """
 import argparse
@@ -294,13 +294,20 @@ def fetch_term(client: XqeClient, xnxq: str, weeks=None) -> list:
 
 
 def inject_html(html_path: str, courses: list):
+    """把课表写进新版网页的 qn-prefill 槽位（仅作用于本地文件，请勿提交含真实课表的 HTML）。"""
     html = open(html_path, encoding="utf-8").read()
     data = json.dumps(courses, ensure_ascii=False, separators=(",", ":"))
-    new_html, n = re.subn(r"var DEFAULT_COURSES = \[.*?\];", "var DEFAULT_COURSES = %s;" % data, html, count=1, flags=re.S)
-    if not n:
-        raise SystemExit("在 %s 里没找到 DEFAULT_COURSES，无法写入" % html_path)
+    slot = '<script id="qn-prefill">/*__QN_PREFILL__*/</script>'
+    inject = '<script id="qn-prefill">window.__QN_PREFILL__=%s;</script>' % data
+    if slot in html:
+        new_html = html.replace(slot, inject, 1)
+    else:
+        # 兼容此前已注入过的文件，或旧版模板
+        new_html, n = re.subn(r'<script id="qn-prefill">.*?</script>', lambda m: inject, html, count=1, flags=re.S)
+        if not n:
+            raise SystemExit("在 %s 里没找到 qn-prefill 槽位；请确认使用的是 v3.0 及以后的 web/index.html" % html_path)
     open(html_path, "w", encoding="utf-8").write(new_html)
-    print("已更新 %s（%d 条排课）" % (html_path, len(courses)))
+    print("已更新 %s（%d 条排课）；如要分享网页，请勿上传含个人课表的版本" % (html_path, len(courses)))
 
 
 def main():
@@ -311,7 +318,7 @@ def main():
     ap.add_argument("--term", default="20260", help="学年学期代码，如 20260")
     ap.add_argument("--weeks", default="", help="只抓指定周次，如 1-18")
     ap.add_argument("--out", default="timetable.json", help="输出 JSON 路径")
-    ap.add_argument("--inject", default="", help="把课表写入指定的 青柠课表.html")
+    ap.add_argument("--inject", default="", help="把课表写入指定 web/index.html 的本地副本（勿提交真实课表）")
     args = ap.parse_args()
 
     if not args.user or not args.pwd:

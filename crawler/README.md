@@ -6,14 +6,14 @@
 ## 方式一：手机 App 里直接同步（推荐）
 
 安装「青柠课表」App → 点右上角「导入」→ 在「在线同步新课表」里填学号、密码、学期代码 → 点「立即同步」。
-等约 15 秒，会先列出与当前课表的差异（新增 / 变更 / 移除），确认后点「应用更新」即可，全程不用电脑。
-勾选「记住学号密码」后账号只保存在手机 App 私有存储里，下次打开自动填好。
+网络波动会自动重试，约 20-40 秒后会先列出与当前课表的差异（新增 / 变更 / 移除），确认后点「应用更新」即可，全程不用电脑。
+勾选「记住学号密码」后密码用 Android Keystore 加密后只保存在手机 App 私有存储里，下次打开自动填好。
 
 ## 方式二：电脑跑爬虫脚本
 
 | 文件 | 作用 |
 | --- | --- |
-| `crawl_timetable.py` | 课表抓取脚本：登录青果云 → 拉整学期每周课表 → 生成 `timetable.json`，可选写回 `web/index.html` |
+| `crawl_timetable.py` | 课表抓取脚本：登录青果云 → 拉整学期每周课表 → 生成 `timetable.json`，可选写入本地 `web/index.html` 副本 |
 | `parser.js` | 课表页面解析器（备用，处理教务网页版课表） |
 | `requirements.txt` | Python 依赖：`requests`、`cryptography` |
 
@@ -21,11 +21,12 @@
 2. 抓取课表：
 
 ```bash
-python crawl_timetable.py --user 2024xxxxxxxx --pass 你的密码 --inject ../web/index.html
+# 推荐只生成 timetable.json，再在 App / 网页里导入
+python crawl_timetable.py --user 你的学号 --pass 你的密码
 ```
 
 - 会在当前目录生成 `timetable.json`（App「导入」里选这个文件也行）；
-- 加 `--inject ../web/index.html` 会同时把新数据写进网页版。
+- 如需离线网页自带课表，可加 `--inject ../web/index.html` 写入你的**本地副本**；写完后该文件含你的真实课表，**不要提交到 GitHub 或发给别人**。
 
 | 参数 | 说明 | 默认 |
 | --- | --- | --- |
@@ -34,11 +35,11 @@ python crawl_timetable.py --user 2024xxxxxxxx --pass 你的密码 --inject ../we
 | `--term` | 学年学期代码，`20260` = 2026-2027 学年第 1 学期 | `20260` |
 | `--weeks` | 只抓指定周次，如 `1-18` | 全部周 |
 | `--out` | 输出 JSON 路径 | `timetable.json` |
-| `--inject` | 把结果写入指定 HTML 的 `DEFAULT_COURSES` | 不写 |
+| `--inject` | 把结果写入指定 `web/index.html` 本地副本（勿提交含真实课表的文件） | 不写 |
 
 ## 什么时候用
 
 - 每学期开学后、或学校调课后同步一次即可；
 - 新学期记得在 App「设置」里把「开学第一周周一」改成新学期的周一，学期代码改成新的（春季学期是 `20261` 这类，App 里会自动填当前学期）。
 
-> 说明：密码只用于登录请求，不会上传到其他任何地方；App 里勾选「记住」时只存在本机私有存储，不勾则不保存。
+> 说明：密码只用于登录请求，不会上传到其他任何地方；App 里勾选「记住」时用 Android Keystore 加密后只存在本机私有存储，不勾则不保存。更多见 [docs/PRIVACY.md](../docs/PRIVACY.md)。

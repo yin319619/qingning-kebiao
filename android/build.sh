@@ -14,12 +14,15 @@ JAVAC="${JAVAC:-javac}"
 KEYSTORE="${KEYSTORE:-../qingning.keystore}"
 KS_PASS="${KS_PASS:-qingning}"
 KS_ALIAS="${KS_ALIAS:-qn}"
-VERSION_CODE="${VERSION_CODE:-4}"
-VERSION_NAME="${VERSION_NAME:-2.3}"
+VERSION_CODE="${VERSION_CODE:-5}"
+VERSION_NAME="${VERSION_NAME:-3.0}"
 
 OUT="build"
 rm -rf "$OUT"
 mkdir -p "$OUT/classes" "$OUT/gen" "$OUT/assets"
+if [ "${SKIP_WEB_BUILD:-0}" != "1" ] && command -v node >/dev/null 2>&1 && [ -f ../web/build.mjs ]; then
+  node ../web/build.mjs > /dev/null
+fi
 cp ../web/index.html "$OUT/assets/index.html"
 
 "$ANDROID_BUILD_TOOLS/aapt2" compile --dir res -o "$OUT/res.zip"

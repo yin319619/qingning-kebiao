@@ -27,11 +27,16 @@ import android.webkit.WebViewClient;
 
 import org.json.JSONObject;
 
+import java.io.FileOutputStream;
 import java.io.OutputStream;
+import java.nio.charset.StandardCharsets;
 
 public class MainActivity extends Activity {
     private WebView web;
     private final Handler mainHandler = new Handler(Looper.getMainLooper());
+    private int pendingJumpWeek = 0;
+    private int pendingJumpDay = 0;
+    private boolean pageReady = false;
 
     public class SyncBridge {
         private final SharedPreferences sp;
@@ -115,6 +120,142 @@ public class MainActivity extends Activity {
                 } catch (Exception ignore) { }
                 return out.toString();
             }
+        }
+
+        @JavascriptInterface
+        public String grades(String user, String pass, String term) {
+            JSONObject out = new JSONObject();
+            try {
+                if (user == null || user.trim().isEmpty() || pass == null || pass.isEmpty()) {
+                    out.put("ok", false);
+                    out.put("msg", "请先在「导入」里填写学号密码并同步一次");
+                    return out.toString();
+                }
+                return XdianSyncer.fetchGrades(user.trim(), pass, term == null ? "" : term.trim()).toString();
+            } catch (Throwable t) {
+                try {
+                    out.put("ok", false);
+                    String m = t.getMessage();
+                    out.put("msg", m == null || m.isEmpty() ? "查询成绩失败，请检查网络" : m);
+                } catch (Exception ignore) { }
+                return out.toString();
+            }
+        }
+
+        @JavascriptInterface
+        public String calendar(String user, String pass) {
+            JSONObject out = new JSONObject();
+            try {
+                if (user == null || user.trim().isEmpty() || pass == null || pass.isEmpty()) {
+                    out.put("ok", false);
+                    out.put("msg", "请先在「导入」里填写学号密码并同步一次");
+                    return out.toString();
+                }
+                return XdianSyncer.fetchCalendar(user.trim(), pass).toString();
+            } catch (Throwable t) {
+                try {
+                    out.put("ok", false);
+                    String m = t.getMessage();
+                    out.put("msg", m == null || m.isEmpty() ? "查询校历失败，请检查网络" : m);
+                } catch (Exception ignore) { }
+                return out.toString();
+            }
+        }
+
+        @JavascriptInterface
+        public String checkUpdate() {
+            return AppUpdate.checkUpdate(MainActivity.this).toString();
+        }
+
+        @JavascriptInterface
+        public String downloadUpdate(String apkUrl, String filename) {
+            return AppUpdate.downloadApk(MainActivity.this, apkUrl, filename);
+        }
+
+        @JavascriptInterface
+        public String saveTextFile(String filename, String content, String mime) {
+            try {
+                String name = filename == null || filename.trim().isEmpty() ? "青柠课表.txt" : filename.trim();
+                name = name.replaceAll("[\\\\/:*?\"<>|]", "_");
+                String m = mime == null || mime.isEmpty() ? "text/plain" : mime;
+                byte[] data = (content == null ? "" : content).getBytes(StandardCharsets.UTF_8);
+                if (Build.VERSION.SDK_INT >= 29) {
+                    ContentResolver cr = getContentResolver();
+                    ContentValues cv = new ContentValues();
+                    cv.put(MediaStore.Downloads.DISPLAY_NAME, name);
+                    cv.put(MediaStore.Downloads.MIME_TYPE, m);
+                    cv.put(MediaStore.Downloads.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS + "/" + SchoolConfig.APP_NAME);
+                    cv.put(MediaStore.Downloads.IS_PENDING, 1);
+                    Uri uri = cr.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, cv);
+                    if (uri == null) return "写入下载目录失败";
+                    try (OutputStream os = cr.openOutputStream(uri)) {
+                        if (os == null) return "写入下载目录失败";
+                        os.write(data);
+                    }
+                    cv.clear();
+                    cv.put(MediaStore.Downloads.IS_PENDING, 0);
+                    cr.update(uri, cv, null, null);
+                } else {
+                    java.io.File dir = getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS);
+                    if (dir == null) dir = getFilesDir();
+                    if (!dir.exists()) dir.mkdirs();
+                    java.io.File f = new java.io.File(dir, name);
+                    try (FileOutputStream fo = new FileOutputStream(f)) { fo.write(data); }
+                }
+                return "ok";
+            } catch (Throwable t) {
+                String m = t.getMessage();
+                return m == null || m.isEmpty() ? "保存文件失败" : m;
+            }
+        }
+
+        @JavascriptInterface
+        public void openUrl(String url) {
+            try {
+                if (url == null) return;
+                if (!(url.startsWith("https://") || url.startsWith("http://"))) return;
+                mainHandler.post(new Runnable() {
+                    public void run() {
+                        try {
+                            Intent it = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
+                            it.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                            startActivity(it);
+                        } catch (Exception ignore) { }
+                    }
+                });
+            } catch (Exception ignore) { }
+        }
+
+        @JavascriptInterface
+        public void openBatterySettings() {
+            mainHandler.post(new Runnable() {
+                public void run() {
+                    try {
+                        Intent it = new Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS);
+                        it.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                        startActivity(it);
+                    } catch (Exception e) {
+                        try {
+                            Intent it2 = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + getPackageName()));
+                            it2.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                            startActivity(it2);
+                        } catch (Exception ignore) { }
+                    }
+                }
+            });
+        }
+
+        @JavascriptInterface
+        public void openAppSettings() {
+            mainHandler.post(new Runnable() {
+                public void run() {
+                    try {
+                        Intent it = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + getPackageName()));
+                        it.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                        startActivity(it);
+                    } catch (Exception ignore) { }
+                }
+            });
         }
 
         @JavascriptInterface
@@ -283,17 +424,57 @@ public class MainActivity extends Activity {
         if (Build.VERSION.SDK_INT >= 21) {
             s.setMixedContentMode(WebSettings.MIXED_CONTENT_COMPATIBILITY_MODE);
         }
-        web.setWebViewClient(new WebViewClient());
+        web.setWebViewClient(new WebViewClient() {
+            @Override
+            public void onPageFinished(WebView view, String url) {
+                pageReady = true;
+                applyPendingJump();
+            }
+        });
         web.setBackgroundColor(0xFFF4F7F5);
         web.addJavascriptInterface(new SyncBridge(this), "QingNingSync");
         setContentView(web);
+        readJumpIntent(getIntent());
+        pageReady = false;
         web.loadUrl("file:///android_asset/index.html");
+    }
+
+    private void readJumpIntent(Intent intent) {
+        try {
+            if (intent == null) return;
+            int w = intent.getIntExtra("jump_week", 0);
+            int d = intent.getIntExtra("jump_day", 0);
+            if (w > 0) pendingJumpWeek = w;
+            if (d > 0) pendingJumpDay = d;
+        } catch (Exception ignore) { }
+    }
+
+    private void applyPendingJump() {
+        if (!pageReady || web == null || pendingJumpWeek <= 0) return;
+        final int w = pendingJumpWeek, d = pendingJumpDay;
+        pendingJumpWeek = 0;
+        pendingJumpDay = 0;
+        String js = "window.__qnJumpTo && window.__qnJumpTo(" + w + "," + d + ");";
+        mainHandler.postDelayed(new Runnable() {
+            public void run() {
+                if (web != null) web.evaluateJavascript(js, null);
+            }
+        }, 350);
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        readJumpIntent(intent);
+        applyPendingJump();
     }
 
     @Override
     protected void onResume() {
         super.onResume();
         if (web != null) web.evaluateJavascript("window.__qnOnResume && window.__qnOnResume();", null);
+        if (pageReady) applyPendingJump();
     }
 
     @Override

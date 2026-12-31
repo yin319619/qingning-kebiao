@@ -1,4 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">青柠课表</string>
+    <string name="widget_today_name">今日课表</string>
+    <string name="widget_next_name">下一节课</string>
+    <string name="widget_week_name">本周课表</string>
 </resources>

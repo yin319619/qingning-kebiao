@@ -21,13 +21,17 @@ import java.security.interfaces.RSAPrivateCrtKey;
 import java.security.interfaces.RSAPublicKey;
 import java.security.spec.PKCS8EncodedKeySpec;
 import java.security.spec.X509EncodedKeySpec;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Calendar;
 import java.util.Collections;
 import java.util.Comparator;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Random;
 import java.util.Set;
@@ -39,7 +43,7 @@ import javax.crypto.spec.SecretKeySpec;
 
 /** 喜鹊儿（青果云）课表接口客户端：登录 + 拉整学期课表。 */
 public class XdianSyncer {
-    private static final String API_URL = "https://api.xiqueer.com/manager/wap/wapController.jsp";
+    private static final String API_URL = SchoolConfig.API_URL;
     private static final String APP_VER = "2.6.455";
     private static final String APP_INFO = "android2.6.455";
     private static final String DM_KEY = "yt6n78";
@@ -53,6 +57,8 @@ public class XdianSyncer {
     private String userid = "", usertype = "STU", token = "00000", xm = "", uuid = "", md5 = "", xxmc = "";
     private BigInteger n, e, d;
     private int keyBytes;
+    int httpAttempts = 0;
+    int retryCount = 0;
 
     public String getXm() { return xm; }
     public String getXxmc() { return xxmc; }
@@ -263,7 +269,10 @@ public class XdianSyncer {
 
     private JSONObject post(String plain, String token) throws Exception {
         Exception last = null;
-        for (int attempt = 0; attempt < 4; attempt++) {
+        final int maxTry = 4;
+        for (int attempt = 0; attempt < maxTry; attempt++) {
+            if (attempt > 0) retryCount++;
+            httpAttempts++;
             try {
                 String body = envelopeJsonStr(plain, token);
                 HttpURLConnection conn = (HttpURLConnection) new URL(API_URL).openConnection();
@@ -278,22 +287,27 @@ public class XdianSyncer {
                 os.flush(); os.close();
                 int code = conn.getResponseCode();
                 InputStream is = code >= 400 ? conn.getErrorStream() : conn.getInputStream();
-                if (is == null) throw new RuntimeException("HTTP " + code + " 空响应");
+                if (is == null) throw new RuntimeException("服务器返回空响应（HTTP " + code + "）");
                 ByteArrayOutputStream bos = new ByteArrayOutputStream();
                 byte[] buf = new byte[4096];
                 int r;
                 while ((r = is.read(buf)) > 0) bos.write(buf, 0, r);
                 is.close();
                 String text = new String(bos.toByteArray(), StandardCharsets.UTF_8);
-                if (code >= 400) throw new RuntimeException("HTTP " + code);
-                if (text.trim().isEmpty()) throw new RuntimeException("空响应");
+                if (code >= 500 || code == 429) throw new RuntimeException("服务器繁忙（HTTP " + code + "）");
+                if (code >= 400) throw new RuntimeException("请求被拒绝（HTTP " + code + "）");
+                if (text.trim().isEmpty()) throw new RuntimeException("服务器返回空响应");
                 return new JSONObject(decodeResp(text));
             } catch (Exception ex) {
                 last = ex;
-                Thread.sleep(800L + attempt * 1000L);
+                if (attempt < maxTry - 1) {
+                    try { Thread.sleep(700L + attempt * 900L); } catch (InterruptedException ignore) { }
+                }
             }
         }
-        throw new RuntimeException("接口请求失败: " + (last == null ? "" : last.getMessage()));
+        String msg = last == null ? "未知错误" : last.getMessage();
+        if (msg == null || msg.isEmpty()) msg = "网络异常";
+        throw new RuntimeException("接口请求失败：" + msg + "（已重试 " + (maxTry - 1) + " 次）");
     }
 
     public JSONObject login(String user, String password, String xxdm) throws Exception {
@@ -303,7 +317,9 @@ public class XdianSyncer {
         JSONObject j = post(plain, "00000");
         String flag = String.valueOf(j.opt("flag"));
         if (!"0".equals(flag)) {
-            throw new RuntimeException("登录失败：" + j.optString("msg", "") + "（flag=" + flag + "）");
+            String m = j.optString("msg", "");
+            if (m == null || m.trim().isEmpty()) m = "学号或密码不正确";
+            throw new RuntimeException("登录失败：" + m + "（请检查学号、喜鹊儿密码是否正确）");
         }
         token = j.optString("token", "00000");
         userid = j.optString("userid", "");
@@ -318,7 +334,13 @@ public class XdianSyncer {
     }
 
     private JSONObject getKbWeek(String xnxq, int week) throws Exception {
-        String plain = "userId=" + userid + "&usertype=" + usertype + "&action=getKb&step=kbdetail_bz&xnxq=" + xnxq + "&week=" + week +
+        return getKb(xnxq, String.valueOf(week));
+    }
+
+    /** week 传 null 时由服务端按当前周返回（响应里的 zc 才是真实本周）。 */
+    private JSONObject getKb(String xnxq, String week) throws Exception {
+        String plain = "userId=" + userid + "&usertype=" + usertype + "&action=getKb&step=kbdetail_bz&xnxq=" + xnxq +
+                (week == null ? "" : "&week=" + week) +
                 "&xqerxm=" + escape(xm) + "&uuid=" + uuid + "&md5=" + md5;
         return post(plain, token);
     }
@@ -348,8 +370,9 @@ public class XdianSyncer {
     }
 
     public static JSONObject sync(String user, String password, String term) throws Exception {
+        long t0 = System.currentTimeMillis();
         XdianSyncer c = new XdianSyncer();
-        c.login(user, password, "12332");
+        c.login(user, password, SchoolConfig.XXDM);
         HashMap<String, Course> merged = new HashMap<>();
         int maxzc = 20;
         int okWeeks = 0;
@@ -409,7 +432,7 @@ public class XdianSyncer {
             if (wk >= maxzc) break;
             try { Thread.sleep(250); } catch (InterruptedException ignore) { }
         }
-        if (okWeeks == 0) throw new RuntimeException("没有取到任何一周的课表，请检查网络后重试");
+        if (okWeeks == 0) throw new RuntimeException("连续重试后仍无法获取课表，请检查网络或稍后再试");
         List<Course> list = new ArrayList<>(merged.values());
         Collections.sort(list, new Comparator<Course>() {
             public int compare(Course a, Course b) {
@@ -439,6 +462,14 @@ public class XdianSyncer {
         res.put("term", term);
         res.put("startDate", startDate);
         res.put("currentWeek", curWeek);
+        JSONObject diag = new JSONObject();
+        diag.put("elapsedMs", System.currentTimeMillis() - t0);
+        diag.put("httpRequests", c.httpAttempts);
+        diag.put("retries", c.retryCount);
+        diag.put("okWeeks", okWeeks);
+        diag.put("maxWeek", maxzc);
+        diag.put("courseCount", courses.length());
+        res.put("diagnostics", diag);
         if (!xn.isEmpty()) res.put("schoolTerm", xn + xq);
         return res;
     }
@@ -462,7 +493,7 @@ public class XdianSyncer {
     /** 考试安排：oriKsap/list + detail，取最近两个学期的所有轮次。 */
     public static JSONObject fetchExams(String user, String password) throws Exception {
         XdianSyncer c = new XdianSyncer();
-        c.login(user, password, "12332");
+        c.login(user, password, SchoolConfig.XXDM);
         JSONObject list = c.callAuthParams("oriKsap", "step=list");
         JSONArray terms = list.optJSONArray("xnxq");
         JSONArray out = new JSONArray();
@@ -513,6 +544,168 @@ public class XdianSyncer {
         res.put("ok", true);
         res.put("exams", out);
         res.put("count", out.length());
+        res.put("xxmc", c.getXxmc());
+        res.put("xm", c.getXm());
+        return res;
+    }
+
+    private static JSONArray firstArrayList(JSONObject o) {
+        if (o == null) return null;
+        String[] keys = {"resultset", "resultSet", "list", "cjList", "data", "rows"};
+        for (String k : keys) {
+            JSONArray a = o.optJSONArray(k);
+            if (a != null && a.length() > 0) return a;
+        }
+        return null;
+    }
+
+    /**
+     * 成绩查询：getStucj/xnxq 取有成绩的学期 → oriXscjfb/getSkbj_xscjfb 取教学班 →
+     * oriXscjfb/getYscjfb_xscjfb 取该教学班成绩明细。
+     * 三步参数与开源协议 XqFeatures.kt 对齐（缺 xxdm/gh 时接口会返回空 resultset）。
+     */
+    public static JSONObject fetchGrades(String user, String password, String onlyTerm) throws Exception {
+        XdianSyncer c = new XdianSyncer();
+        c.login(user, password, SchoolConfig.XXDM);
+        String gh = c.userid == null ? "" : c.userid;
+        int cut = gh.indexOf('_');
+        if (cut >= 0 && cut + 1 < gh.length()) gh = gh.substring(cut + 1);
+        JSONObject termRes = c.callAuthParams("getStucj", "step=xnxq&xxdm=" + SchoolConfig.XXDM);
+        JSONArray terms = termRes.optJSONArray("xnxq");
+        JSONArray rows = new JSONArray();
+        int termCount = 0;
+        java.util.HashSet<String> seenRow = new java.util.HashSet<>();
+        if (terms != null) {
+            for (int ti = 0; ti < terms.length() && termCount < 8; ti++) {
+                JSONObject t = terms.optJSONObject(ti);
+                if (t == null) continue;
+                String dm = t.optString("dm", ""), mc = t.optString("mc", "");
+                if (onlyTerm != null && !onlyTerm.isEmpty() && !onlyTerm.equals(dm)) continue;
+                termCount++;
+                JSONArray cls;
+                try {
+                    JSONObject clsRes = c.callAuthParams("oriXscjfb",
+                            "step=getSkbj_xscjfb&xxdm=" + SchoolConfig.XXDM + "&xnxq=" + dm + "&gh=" + gh);
+                    cls = clsRes.optJSONArray("resultset");
+                    if (cls == null) cls = clsRes.optJSONArray("resultSet");
+                } catch (Exception e) {
+                    continue;
+                }
+                if (cls == null) continue;
+                for (int ci = 0; ci < cls.length() && rows.length() < 120; ci++) {
+                    JSONObject cs = cls.optJSONObject(ci);
+                    if (cs == null) continue;
+                    String kcdm = cs.optString("kcdm", "");
+                    String skbjdm = cs.optString("skbjdm", "");
+                    String rowKey = dm + "|" + kcdm + "|" + skbjdm;
+                    if (kcdm.isEmpty() || seenRow.contains(rowKey)) continue;
+                    seenRow.add(rowKey);
+                    JSONObject detail = null;
+                    try {
+                        detail = c.callAuthParams("oriXscjfb",
+                                "step=getYscjfb_xscjfb&xnxq=" + dm + "&gh=" + gh + "&kcdm=" + kcdm + "&skbjdm=" + skbjdm);
+                    } catch (Exception ignore) { }
+                    JSONArray list = firstArrayList(detail);
+                    JSONObject row = new JSONObject();
+                    row.put("term", dm);
+                    row.put("termName", mc);
+                    row.put("kcdm", kcdm);
+                    row.put("skbjdm", skbjdm);
+                    JSONArray items = new JSONArray();
+                    if (list != null) {
+                        JSONObject first = list.optJSONObject(0);
+                        if (first != null) {
+                            Iterator<String> it = first.keys();
+                            while (it.hasNext() && items.length() < 14) {
+                                String k = it.next();
+                                Object v = first.opt(k);
+                                if (v == null || v == JSONObject.NULL) continue;
+                                String sv = String.valueOf(v).trim();
+                                if (sv.isEmpty() || "null".equals(sv)) continue;
+                                JSONObject kv = new JSONObject();
+                                kv.put("k", k);
+                                kv.put("v", sv);
+                                items.put(kv);
+                            }
+                        }
+                    }
+                    row.put("items", items);
+                    rows.put(row);
+                    try { Thread.sleep(120); } catch (InterruptedException ignore) { }
+                }
+                if (onlyTerm != null && !onlyTerm.isEmpty()) break;
+            }
+        }
+        JSONObject res = new JSONObject();
+        res.put("ok", true);
+        res.put("grades", rows);
+        res.put("count", rows.length());
+        res.put("termCount", termCount);
+        res.put("xxmc", c.getXxmc());
+        res.put("xm", c.getXm());
+        return res;
+    }
+
+    private static String fmtDate(Calendar cal) {
+        return new SimpleDateFormat("yyyy-MM-dd", Locale.CHINA).format(cal.getTime());
+    }
+
+    /**
+     * 校历：getXtgn/xnxq 取学期列表与当前学期；再不带 week 取一次 getKb 得到真实当前周与
+     * 当前周周一 qssj，按「第1周周一 = qssj - (当前周-1)*7」反推学期开学日。
+     */
+    public static JSONObject fetchCalendar(String user, String password) throws Exception {
+        XdianSyncer c = new XdianSyncer();
+        c.login(user, password, SchoolConfig.XXDM);
+        JSONObject tn = c.callAuthParams("getXtgn", "step=xnxq");
+        JSONArray raw = tn.optJSONArray("xnxq");
+        JSONArray terms = new JSONArray();
+        String curTerm = "", curTermName = "";
+        if (raw != null) {
+            for (int i = 0; i < raw.length(); i++) {
+                JSONObject t = raw.optJSONObject(i);
+                if (t == null) continue;
+                String dm = t.optString("dm", ""), mc = t.optString("mc", "");
+                boolean cur = "1".equals(t.optString("dqxq", ""));
+                JSONObject o = new JSONObject();
+                o.put("dm", dm); o.put("mc", mc); o.put("current", cur);
+                terms.put(o);
+                if (cur) { curTerm = dm; curTermName = mc; }
+            }
+        }
+        if (curTerm.isEmpty() && terms.length() > 0) {
+            JSONObject t0 = terms.optJSONObject(0);
+            curTerm = t0.optString("dm", ""); curTermName = t0.optString("mc", "");
+        }
+        JSONObject kb = null;
+        try { kb = c.getKb(curTerm, null); } catch (Exception ignore) { }
+        int curWeek = 1, maxWeek = 20;
+        String startDate = "", qssj = "";
+        if (kb != null) {
+            qssj = kb.optString("qssj", "");
+            curWeek = kb.optInt("zc", 1);
+            if (curWeek < 1) curWeek = 1;
+            maxWeek = kb.optInt("maxzc", 20);
+            if (maxWeek < 1) maxWeek = 20;
+            if (qssj.matches("\\d{4}-\\d{2}-\\d{2}")) {
+                try {
+                    Date d = new SimpleDateFormat("yyyy-MM-dd", Locale.CHINA).parse(qssj);
+                    Calendar cal = Calendar.getInstance();
+                    cal.setTime(d);
+                    cal.add(Calendar.DAY_OF_MONTH, -7 * (curWeek - 1));
+                    startDate = fmtDate(cal);
+                } catch (Exception ignore) { }
+            }
+        }
+        JSONObject res = new JSONObject();
+        res.put("ok", true);
+        res.put("terms", terms);
+        res.put("currentTerm", curTerm);
+        res.put("currentTermName", curTermName);
+        res.put("currentWeek", curWeek);
+        res.put("maxWeek", maxWeek);
+        res.put("startDate", startDate);
+        res.put("qssj", qssj);
         res.put("xxmc", c.getXxmc());
         res.put("xm", c.getXm());
         return res;

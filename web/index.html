@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-title" content="青柠课表">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="format-detection" content="telephone=no">
-<meta name="description" content="青柠课表：烟台南山学院学生课表，周视图、自动当前周、一键导入教务课表">
+<meta name="description" content="青柠课表：烟台南山学院学生课表，周视图、自动当前周、在线同步课表、成绩与校历，第三方开源工具">
 <title>青柠课表</title>
 <link rel="manifest" href="data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%22%E9%9D%92%E6%9F%A0%E8%AF%BE%E8%A1%A8%22%2C%22short_name%22%3A%22%E9%9D%92%E6%9F%A0%E8%AF%BE%E8%A1%A8%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22orientation%22%3A%22portrait%22%2C%22background_color%22%3A%22%23F2FAF5%22%2C%22theme_color%22%3A%22%2337B98C%22%7D">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%2337B98C'/%3E%3Cpath d='M16 38c0-14 12-22 32-22 0 20-10 32-24 32-5 0-8-3-8-10z' fill='%23fff'/%3E%3Cpath d='M16 49c6-11 13-17 24-22' stroke='%2337B98C' stroke-width='4' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
@@ -351,6 +351,91 @@ html[data-theme="dark"] .ub-btn{background:#201B0B;color:#F0D67A}
   .sheet{padding-left:14px;padding-right:14px}
   .detail-actions .btn{font-size:13px;padding:11px 6px}
 }
+
+/* ===== v3.0 应用更新横幅 / 工具 / 成绩校历等 ===== */
+.app-update{background:linear-gradient(150deg,#E6F7EE,#D7F1E4);border-color:#B2E1CA;color:#156A4E}
+.app-update .ub-dot{background:#2FB98C;box-shadow:0 0 0 4px rgba(47,185,140,.2)}
+.app-update .ub-btn{color:#156A4E}
+.link-btn{display:block;margin:12px auto 0;border:none;background:none;color:var(--primary-d);font-size:12.5px;font-weight:700;padding:6px 10px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.tool-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tool-btn{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;cursor:pointer;color:var(--ink);font-family:inherit;transition:transform .15s}
+.tool-btn:active{transform:scale(.97)}
+.tool-btn b{font-size:12.5px;font-weight:700;line-height:1.4}
+.tool-btn span{font-size:10.5px;color:var(--muted);line-height:1.4}
+.sync-mini{font-size:11.5px;color:var(--muted);margin:2px 0 4px}
+.about-row{display:flex;justify-content:space-between;align-items:center;font-size:13px;padding:4px 0 10px}
+.about-row b{color:var(--primary-d)}
+.about-links{display:flex;gap:8px;flex-wrap:wrap}
+.wk-jump{display:flex;gap:8px;margin-bottom:10px}
+.wk-jump input{flex:1;min-width:0;height:40px;border:1.5px solid var(--line);border-radius:11px;padding:0 12px;font-size:13px;background:var(--card);color:var(--ink);outline:none}
+.wk-jump input:focus{border-color:var(--primary)}
+.wk-jump .mini-btn{padding:0 16px;border-radius:11px;font-size:12.5px}
+.search-list{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.search-item{display:flex;flex-direction:column;gap:3px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:13px;padding:10px 12px;cursor:pointer;font-family:inherit}
+.search-item:active{transform:scale(.99)}
+.si-name{font-size:13.5px;font-weight:700;color:var(--ink)}
+.si-meta{font-size:11px;color:var(--muted);line-height:1.5}
+.free-row{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;cursor:pointer;font-family:inherit;color:var(--ink);text-align:left}
+.free-row b{font-size:13px;flex-shrink:0}
+.free-row span{font-size:12px;color:var(--ink2);text-align:right}
+.conflict-item{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--danger);border-radius:12px;padding:10px 12px;margin-bottom:8px;font-size:12.5px;line-height:1.7}
+.conflict-item b{color:var(--ink)}
+.conflict-item span{color:var(--ink2);font-size:11.5px}
+.conflict-vs{color:var(--ink2);font-size:12px}
+.conflict-wk{color:var(--danger);font-size:11px;font-weight:600}
+.grade-term{font-size:12px;font-weight:800;color:var(--primary-d);margin:12px 0 6px;padding-left:2px}
+.grade-card{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:10px 12px;margin-bottom:8px}
+.grade-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.grade-head b{font-size:13.5px;color:var(--ink)}
+.grade-head span{font-size:10.5px;color:var(--muted);flex-shrink:0}
+.grade-rows{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px}
+.grade-row{display:flex;justify-content:space-between;gap:6px;font-size:11.5px;line-height:1.7;border-bottom:1px dashed var(--line);padding-bottom:2px}
+.grade-row span{color:var(--muted);flex-shrink:0}
+.grade-row b{color:var(--ink);font-weight:700;text-align:right;word-break:break-all}
+.grade-empty{font-size:11.5px;color:var(--muted)}
+.cal-terms{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.cal-term{font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--ink2)}
+.cal-term.on{background:var(--primary-soft);border-color:transparent;color:var(--primary-d)}
+.cal-list{display:flex;flex-direction:column;gap:6px}
+.cal-row{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.cal-row.cur{border-color:var(--primary);background:var(--primary-soft)}
+.cal-row.viewing{box-shadow:0 0 0 2px var(--primary) inset}
+.cal-week{display:flex;flex-direction:column;gap:2px;min-width:64px}
+.cal-week b{font-size:12.5px;color:var(--ink)}
+.cal-tag{font-size:9.5px;font-weight:800;color:#fff;background:var(--primary);border-radius:999px;padding:1px 7px;width:fit-content}
+.cal-date{flex:1;font-size:11.5px;color:var(--ink2);line-height:1.4}
+.diag-box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 12px;margin-bottom:10px}
+.diag-row{display:flex;justify-content:space-between;gap:12px;font-size:12px;padding:7px 0;border-bottom:1px dashed var(--line);line-height:1.5}
+.diag-row:last-child{border-bottom:none}
+.diag-row span{color:var(--muted);flex-shrink:0}
+.diag-row b{color:var(--ink);font-weight:700;text-align:right;word-break:break-all}
+.privacy-box{font-size:12.5px;color:var(--ink2);line-height:1.75}
+.privacy-box p{margin:0 0 10px}
+.privacy-box b{color:var(--ink)}
+.guide-box{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:10px 12px;margin-bottom:8px}
+.guide-box b{display:block;font-size:12.5px;color:var(--ink);margin-bottom:4px}
+.guide-box p{margin:0;font-size:12px;color:var(--ink2);line-height:1.7}
+.theme-pick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.theme-card{display:flex;flex-direction:column;align-items:center;gap:5px;padding:8px 6px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font-family:inherit;color:var(--ink)}
+.theme-card:active{transform:scale(.97)}
+.theme-card b{font-size:12px}
+.theme-card em{font-size:9.5px;font-style:normal;color:var(--muted);text-align:center;line-height:1.35}
+.tc-prev{width:100%;height:56px;border-radius:10px;padding:6px;display:flex;flex-direction:column;gap:4px;justify-content:center}
+.tc-prev i{display:block;height:8px;border-radius:4px}
+.theme-card.light .tc-prev{background:#F2FAF5;border:1px solid #E4F0E9}
+.theme-card.light .tc-prev i{background:#CDEBDD}
+.theme-card.dark .tc-prev{background:#0F1A16;border:1px solid #243A31}
+.theme-card.dark .tc-prev i{background:#2FB98C;opacity:.55}
+.theme-card.lime .tc-prev{background:linear-gradient(140deg,#C8F3DF,#E8F8FF);border:1px solid #B5E6D0}
+.theme-card.lime .tc-prev i{background:#12855F;opacity:.45}
+
+html[data-theme="dark"] .tool-btn,html[data-theme="dark"] .search-item,html[data-theme="dark"] .free-row,
+html[data-theme="dark"] .conflict-item,html[data-theme="dark"] .grade-card,html[data-theme="dark"] .cal-row,
+html[data-theme="dark"] .diag-box,html[data-theme="dark"] .guide-box,html[data-theme="dark"] .theme-card{background:#101C18}
+html[data-theme="dark"] .cal-row.cur{background:#1B3A2F}
+html[data-theme="dark"] .app-update{background:linear-gradient(150deg,#153026,#122A21);border-color:#285443;color:#7FE5BD}
+html[data-theme="dark"] .app-update .ub-btn{background:#0E211A;color:#7FE5BD}
+html[data-theme="dark"] .wk-jump input{background:#101C18}
 </style>
 </head>
 <body>
@@ -367,6 +452,9 @@ html[data-theme="dark"] .ub-btn{background:#201B0B;color:#F0D67A}
       </div>
     </div>
     <div class="actions">
+      <button class="icon-btn" id="btnSearch" aria-label="搜索课程" title="搜索课程">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      </button>
       <button class="icon-btn" id="btnSettings" aria-label="设置" title="设置">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9M15 4v6M8 14v6"/></svg>
       </button>
@@ -383,6 +471,12 @@ html[data-theme="dark"] .ub-btn{background:#201B0B;color:#F0D67A}
     <span class="ub-dot"></span>
     <span class="ub-text" id="updateBannerText">课表有更新</span>
     <button class="ub-btn" id="updateBannerBtn">查看</button>
+  </div>
+
+  <div class="update-banner app-update" id="appUpdateBanner" hidden>
+    <span class="ub-dot"></span>
+    <span class="ub-text" id="appUpdateBannerText">发现新版本</span>
+    <button class="ub-btn">查看</button>
   </div>
 
   <section class="weekbar" id="weekbar">
@@ -422,14 +516,15 @@ html[data-theme="dark"] .ub-btn{background:#201B0B;color:#F0D67A}
       </svg>
     </div>
     <h2>还没有课程</h2>
-    <p>导入从教务系统爬取的课表，或点右下角 + 手动添加。</p>
+    <p>首次为空课表。可以在 App 里用喜鹊儿账号在线同步，导入课表文件或手动添加；也可以先载入虚构示例课表看看效果。</p>
     <div class="empty-actions">
-      <button class="btn btn-primary" id="emptyImport">导入课表</button>
+      <button class="btn btn-primary" id="emptyImport">导入 / 同步课表</button>
       <button class="btn btn-soft" id="emptyAdd">手动添加</button>
     </div>
+    <button class="link-btn" id="emptyDemo">或载入示例课表（虚构数据）</button>
   </section>
 
-  <div class="footnote" id="footnote" hidden>数据只保存在本机浏览器</div>
+  <div class="footnote" id="footnote" hidden>数据只保存在本机 · 第三方开源工具，与学校官方无关</div>
 </main>
 
 <div class="fab-wrap">
@@ -860,6 +955,7 @@ html[data-theme="dark"] .ub-btn{background:#201B0B;color:#F0D67A}
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);
 </script>
+<script id="qn-prefill">/*__QN_PREFILL__*/</script>
 <script>
 (function(){
   'use strict';
@@ -881,9 +977,34 @@ html[data-theme="dark"] .ub-btn{background:#201B0B;color:#F0D67A}
   /* 默认作息（仅显示每节开始时间，可在设置里按学校作息修改） */
   var DEFAULT_TIMES = ['08:00','08:55','10:00','10:55','14:00','14:55','16:10','17:05','19:00','19:55','20:45','21:35'];
 
-  /* 2026-2027-1 学期真实课表：来自喜鹊儿（青果云 api.xiqueer.com）getKb 接口，共 47 条排课 */
-  var DEFAULT_COURSES = [{"name":"数字IP设计","teacher":"张雪松","room":"自信楼321","day":1,"start":1,"end":2,"weeks":[6,18]},{"name":"虚拟现实场景与角色设计","teacher":"周玉山","room":"自信楼418","day":1,"start":1,"end":2,"weeks":[7,8,9,10,11,12,13,14]},{"name":"体育III","teacher":"李迪","room":"校内篮球场1","day":1,"start":3,"end":4,"weeks":[1,2,3,4]},{"name":"数字IP设计","teacher":"张雪松","room":"自信楼321","day":1,"start":3,"end":4,"weeks":[18]},{"name":"虚拟现实场景与角色设计","teacher":"周玉山","room":"自信楼418","day":1,"start":3,"end":4,"weeks":[7,8,9,10,11,12,13,14]},{"name":"数字交互设计","teacher":"苗新月","room":"自信楼321","day":1,"start":5,"end":6,"weeks":[13]},{"name":"数字雕刻","teacher":"刘畅","room":"自信楼418","day":1,"start":5,"end":6,"weeks":[14,15,16,18]},{"name":"虚拟现实场景与角色设计","teacher":"周玉山","room":"自信楼418","day":1,"start":5,"end":6,"weeks":[6,7,8,9,10,11,12]},{"name":"数字雕刻","teacher":"刘畅","room":"自信楼418","day":1,"start":7,"end":8,"weeks":[14,15,16,18]},{"name":"虚拟现实场景与角色设计","teacher":"周玉山","room":"自信楼418","day":1,"start":7,"end":8,"weeks":[6,7,8,9,10,11,12]},{"name":"数字交互设计","teacher":"苗新月","room":"自信楼321","day":2,"start":1,"end":2,"weeks":[10,11,12,15,16]},{"name":"虚拟现实制作基础","teacher":"周玉山","room":"自信楼418","day":2,"start":1,"end":2,"weeks":[1,2,3,4]},{"name":"数字交互设计","teacher":"苗新月","room":"自信楼527","day":2,"start":3,"end":4,"weeks":[8]},{"name":"数字交互设计","teacher":"苗新月","room":"自信楼321","day":2,"start":3,"end":4,"weeks":[15,16]},{"name":"虚拟现实制作基础","teacher":"周玉山","room":"自信楼418","day":2,"start":3,"end":4,"weeks":[1,2,3,4]},{"name":"数字音频设计","teacher":"宋紫琦","room":"自信楼321","day":2,"start":7,"end":8,"weeks":[4]},{"name":"生活中的心理学","teacher":"孟宪振","room":"12#201","day":2,"start":9,"end":10,"weeks":[1,2,3,4,7,8,9,10,11,12,13,14,15,16]},{"name":"数字IP设计","teacher":"张雪松","room":"自信楼321","day":3,"start":1,"end":2,"weeks":[1,2,3,4,7,10,18]},{"name":"数字IP设计","teacher":"张雪松","room":"自信楼309","day":3,"start":1,"end":2,"weeks":[8,9]},{"name":"数字IP设计","teacher":"张雪松","room":"自信楼527","day":3,"start":1,"end":2,"weeks":[11,12,13]},{"name":"数字IP设计","teacher":"张雪松","room":"自信楼321","day":3,"start":3,"end":4,"weeks":[1,2,3,4,7,10,18]},{"name":"数字IP设计","teacher":"张雪松","room":"自信楼309","day":3,"start":3,"end":4,"weeks":[8,9]},{"name":"数字IP设计","teacher":"张雪松","room":"自信楼527","day":3,"start":3,"end":4,"weeks":[11,12,13]},{"name":"习近平新时代中国特色社会主义思想概论","teacher":"张国梁","room":"12#305","day":3,"start":5,"end":6,"weeks":[1,2,3,4,7,8,9,14,15]},{"name":"习近平新时代中国特色社会主义思想概论","teacher":"张国梁","room":"12#205","day":3,"start":5,"end":6,"weeks":[18]},{"name":"数字音频设计","teacher":"宋紫琦","room":"自信楼321","day":4,"start":3,"end":4,"weeks":[1,3,4,5,6,7,8,9,10,11,12,13,14,15,16]},{"name":"数字IP设计","teacher":"张雪松","room":"自信楼321","day":4,"start":5,"end":6,"weeks":[14,15,16]},{"name":"数字交互设计","teacher":"苗新月","room":"自信楼321","day":4,"start":5,"end":6,"weeks":[1,2,3,4,5,6]},{"name":"数字交互设计","teacher":"苗新月","room":"自信楼309","day":4,"start":5,"end":6,"weeks":[7,8,9,10,11,12,13]},{"name":"数字交互设计","teacher":"苗新月","room":"自信楼527","day":4,"start":7,"end":8,"weeks":[11,12,13]},{"name":"数字交互设计","teacher":"苗新月","room":"自信楼309","day":4,"start":7,"end":8,"weeks":[14]},{"name":"数字交互设计","teacher":"苗新月","room":"自信楼321","day":4,"start":7,"end":8,"weeks":[15,16]},{"name":"习近平新时代中国特色社会主义思想概论","teacher":"张国梁","room":"12#205","day":5,"start":1,"end":2,"weeks":[1,2,3,4,5,6,7,8,9,14,15,16]},{"name":"数字交互设计","teacher":"苗新月","room":"自信楼321","day":5,"start":3,"end":4,"weeks":[1,2,3,4,5,6,16]},{"name":"数字交互设计","teacher":"苗新月","room":"自信楼527","day":5,"start":3,"end":4,"weeks":[15]},{"name":"虚拟现实场景与角色设计","teacher":"周玉山","room":"自信楼418","day":5,"start":3,"end":4,"weeks":[13,14]},{"name":"数字雕刻","teacher":"刘畅","room":"自信楼418","day":5,"start":5,"end":6,"weeks":[14,15,16,18]},{"name":"虚拟现实制作基础","teacher":"周玉山","room":"自信楼418","day":5,"start":5,"end":6,"weeks":[1,2,3,4,5,6]},{"name":"数字雕刻","teacher":"刘畅","room":"自信楼418","day":5,"start":7,"end":8,"weeks":[14,15,16,18]},{"name":"虚拟现实制作基础","teacher":"周玉山","room":"自信楼418","day":5,"start":7,"end":8,"weeks":[1,2,3,4,5,6]},{"name":"习近平新时代中国特色社会主义思想概论","teacher":"张国梁","room":"12#305","day":6,"start":5,"end":6,"weeks":[6]},{"name":"数字IP设计","teacher":"张雪松","room":"自信楼321","day":7,"start":1,"end":2,"weeks":[9]},{"name":"虚拟现实制作基础","teacher":"周玉山","room":"自信楼418","day":7,"start":1,"end":2,"weeks":[3,8]},{"name":"数字IP设计","teacher":"张雪松","room":"自信楼321","day":7,"start":3,"end":4,"weeks":[9]},{"name":"虚拟现实制作基础","teacher":"周玉山","room":"自信楼418","day":7,"start":3,"end":4,"weeks":[3,8]},{"name":"习近平新时代中国特色社会主义思想概论","teacher":"张国梁","room":"12#305","day":7,"start":5,"end":6,"weeks":[9]},{"name":"生活中的心理学","teacher":"孟宪振","room":"12#201","day":7,"start":9,"end":10,"weeks":[3,8]}];
-  var state = { courses: DEFAULT_COURSES.slice(), week: 1, semesterStart: DEFAULT_START, periodTimes: DEFAULT_TIMES.slice(), theme: 'auto', autoCheck: true, reminderEnabled: false, reminderLead: 15 };
+  /* App 与发布配置：换学校 / 仓库时只改这里；原生端对应 SchoolConfig.java */
+  var APP_CONFIG = {
+    name: '青柠课表', schoolName: '烟台南山学院', schoolCode: '12332', version: '3.0',
+    repo: 'yin319619/qingning-kebiao',
+    releasePage: 'https://github.com/yin319619/qingning-kebiao/releases/latest',
+    repoPage: 'https://github.com/yin319619/qingning-kebiao',
+    privacyPage: 'https://github.com/yin319619/qingning-kebiao/blob/main/docs/PRIVACY.md'
+  };
+  /* 首次启动不内置任何真实课表；示例课表为虚构数据，仅在用户主动点击“试用示例课表”时载入 */
+  var DEMO_COURSES = [
+    {"name":"高等数学（示例）","teacher":"李老师","room":"教A101","day":1,"start":1,"end":2,"weeks":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16]},
+    {"name":"大学英语（示例）","teacher":"王老师","room":"教B203","day":1,"start":3,"end":4,"weeks":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16]},
+    {"name":"程序设计基础（示例）","teacher":"陈老师","room":"实验楼302","day":2,"start":1,"end":2,"weeks":[1,2,3,4,5,6,7,8,9,10,11,12]},
+    {"name":"线性代数（示例）","teacher":"赵老师","room":"教A205","day":3,"start":3,"end":4,"weeks":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16]},
+    {"name":"中国近现代史纲要（示例）","teacher":"刘老师","room":"教C108","day":3,"start":5,"end":6,"weeks":[1,2,3,4,5,6,7,8,9,10,11,12,13,14]},
+    {"name":"大学体育（示例）","teacher":"孙老师","room":"体育场","day":4,"start":3,"end":4,"weeks":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16]},
+    {"name":"数据结构（示例）","teacher":"周老师","room":"实验楼305","day":5,"start":1,"end":2,"weeks":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16]},
+    {"name":"创新创业基础（示例）","teacher":"吴老师","room":"教B101","day":5,"start":5,"end":6,"weeks":[3,4,5,6,7,8,9,10,11,12]}
+  ];
+  var ROLLBACK_KEY = 'qingning_rollback_v1';
+  var LAST_SYNC_KEY = 'qingning_last_sync_v1';
+  var APP_UPDATE_KEY = 'qingning_app_update_v1';
+  var state = { courses: [], week: 1, semesterStart: DEFAULT_START, periodTimes: DEFAULT_TIMES.slice(), theme: 'auto', autoCheck: true, reminderEnabled: false, reminderLead: 15 };
+  var latestAppUpdate = null;
+  var appUpdateIgnoredTag = '';
+  var lastSyncInfo = null;
+  var shareTheme = 'light';
+  var syncStartAt = 0;
   var autoResult = null;
   var editingId = null;
   var pendingImport = null;
@@ -952,7 +1073,7 @@ html[data-theme="dark"] .ub-btn{background:#201B0B;color:#F0D67A}
       day: +c.day, start: +c.start, end: +c.end,
       weeks: (c.weeks || []).map(Number).filter(function(n){ return n >= 1 && n <= P.MAX_WEEK; })
         .filter(function(n, i, a){ return a.indexOf(n) === i; }).sort(function(a,b){ return a - b; }),
-      manual: !!c.manual, pinned: !!c.pinned
+      manual: !!c.manual, pinned: !!c.pinned, demo: !!c.demo
     };
   }
   function validCourse(c){
@@ -963,9 +1084,13 @@ html[data-theme="dark"] .ub-btn{background:#201B0B;color:#F0D67A}
   function load(){
     try {
       var raw = localStorage.getItem(LS_KEY);
+      if (!raw && Array.isArray(window.__QN_PREFILL__) && window.__QN_PREFILL__.length) {
+        state.courses = window.__QN_PREFILL__.filter(validCourse).map(normalizeStored);
+        return;
+      }
       if (raw) {
         var d = JSON.parse(raw) || {};
-        if (Array.isArray(d.courses) && d.courses.length) state.courses = d.courses.filter(validCourse).map(normalizeStored);
+        if (Array.isArray(d.courses)) state.courses = d.courses.filter(validCourse).map(normalizeStored);
         state.week = clampWeek(d.week || 1);
         if (typeof d.semesterStart === 'string') state.semesterStart = d.semesterStart;
         if (Array.isArray(d.periodTimes) && d.periodTimes.length === 12) {
@@ -981,6 +1106,68 @@ html[data-theme="dark"] .ub-btn{background:#201B0B;color:#F0D67A}
   function save(){
     try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (e) {}
     pushNativeState();
+  }
+
+  /* ---------------- 同步前快照 / 回滚 ---------------- */
+  function snapshotBeforeChange(reason){
+    try {
+      localStorage.setItem(ROLLBACK_KEY, JSON.stringify({
+        at: Date.now(), reason: reason || '', courses: state.courses,
+        semesterStart: state.semesterStart, periodTimes: state.periodTimes
+      }));
+    } catch (e) {}
+  }
+  function getRollbackInfo(){
+    try {
+      var raw = localStorage.getItem(ROLLBACK_KEY);
+      if (!raw) return null;
+      var d = JSON.parse(raw);
+      if (!d || !Array.isArray(d.courses)) return null;
+      return d;
+    } catch (e) { return null; }
+  }
+  function rollbackLastChange(){
+    var d = getRollbackInfo();
+    if (!d) { toast('没有可恢复的快照'); return; }
+    if (!confirm('恢复为「' + (d.reason || '上次操作前') + '」的课表（' + d.courses.length + ' 条）？当前课表会被覆盖。')) return;
+    state.courses = d.courses.map(normalizeStored);
+    if (d.semesterStart) state.semesterStart = d.semesterStart;
+    if (Array.isArray(d.periodTimes) && d.periodTimes.length === 12) state.periodTimes = d.periodTimes;
+    try { localStorage.removeItem(ROLLBACK_KEY); } catch (e) {}
+    var nw = calcCurrentWeek(); if (nw) state.week = nw;
+    save(); closeSheet(); render(); toast('已恢复到操作前的课表');
+  }
+
+  /* ---------------- 账号 / 同步诊断 ---------------- */
+  function getAccount(){
+    var acc = {};
+    try { acc = JSON.parse((window.QingNingSync && window.QingNingSync.getAccount && window.QingNingSync.getAccount()) || '{}') || {}; } catch (e) { acc = {}; }
+    return acc;
+  }
+  function loadLastSync(){
+    try { lastSyncInfo = JSON.parse(localStorage.getItem(LAST_SYNC_KEY) || 'null'); } catch (e) { lastSyncInfo = null; }
+    return lastSyncInfo;
+  }
+  function recordSync(res, mode){
+    var diag = (res && res.diagnostics) || {};
+    var info = {
+      at: Date.now(), ok: !!(res && res.ok), mode: mode || 'manual',
+      msg: (res && res.msg) || '',
+      count: res && res.courses ? res.courses.length : 0,
+      term: res && res.term ? res.term : '',
+      elapsedMs: diag.elapsedMs || (syncStartAt ? Date.now() - syncStartAt : 0),
+      retries: diag.retries != null ? diag.retries : null,
+      httpRequests: diag.httpRequests != null ? diag.httpRequests : null,
+      okWeeks: diag.okWeeks != null ? diag.okWeeks : null,
+      maxWeek: diag.maxWeek != null ? diag.maxWeek : null
+    };
+    lastSyncInfo = info;
+    try { localStorage.setItem(LAST_SYNC_KEY, JSON.stringify(info)); } catch (e) {}
+  }
+  function fmtTime(ts){
+    if (!ts) return '未知';
+    var d = new Date(ts);
+    return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2) + ' ' + ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);
   }
 
   /* ---------------- App 原生能力桥接 ---------------- */
@@ -1052,10 +1239,95 @@ html[data-theme="dark"] .ub-btn{background:#201B0B;color:#F0D67A}
     try { window.QingNingSync.markAutoChecked && window.QingNingSync.markAutoChecked(); } catch (e) {}
     window.QingNingSync.syncAsync('auto', acc.user, acc.pass, acc.term || guessTerm());
   }
+  /* ---------------- App 新版本检查（GitHub Releases） ---------------- */
+  function openUrl(url){
+    if (!url) return;
+    if (hasBridge() && window.QingNingSync.openUrl) { window.QingNingSync.openUrl(url); return; }
+    try { window.open(url, '_blank'); } catch (e) { location.href = url; }
+  }
+  function showAppUpdateBanner(info){
+    if (!info || !info.hasUpdate) return;
+    if (appUpdateIgnoredTag && appUpdateIgnoredTag === info.tag) return;
+    latestAppUpdate = info;
+    $('appUpdateBannerText').textContent = '发现新版本 ' + (info.tag || ('v' + info.latest)) + '，点这里查看更新内容';
+    $('appUpdateBanner').hidden = false;
+  }
+  function openAppUpdateSheet(info){
+    info = info || latestAppUpdate;
+    if (!info || !info.ok) { toast((info && info.msg) || '检查更新失败'); return; }
+    latestAppUpdate = info;
+    var notes = esc(info.notes || '暂无更新说明').replace(/\n/g, '<br>');
+    var canDownload = !!info.apkUrl;
+    var html = '<div class="sheet-title"><span>发现新版本 ' + esc(info.tag || ('v' + info.latest)) + '</span><button class="sheet-close" id="sheetClose" aria-label="关闭">✕</button></div>' +
+      '<p class="sheet-desc">当前版本 v' + esc(info.current || APP_CONFIG.version) + (info.publishedAt ? ' · 发布于 ' + esc(String(info.publishedAt).slice(0, 10)) : '') + '</p>' +
+      '<div class="update-notes">' + notes + '</div>' +
+      (info.assetSize ? '<p class="field-hint">安装包 ' + esc(info.assetName || 'APK') + ' · ' + Math.round(info.assetSize / 1024) + ' KB · Android 7.0+</p>' : '') +
+      (canDownload ? '<button class="btn btn-primary btn-block" id="btnDownloadUpdate" style="margin-top:12px">下载并安装 APK</button>' :
+        '<button class="btn btn-primary btn-block" id="btnOpenRelease" style="margin-top:12px">打开 GitHub Releases 下载</button>') +
+      '<button class="btn btn-ghost btn-block" id="btnOpenRelease2" style="margin-top:8px">在浏览器查看 Release 页面</button>' +
+      '<button class="btn btn-ghost btn-block" id="btnIgnoreUpdate" style="margin-top:8px">暂时忽略这个版本</button>' +
+      '<p class="preview-note">下载完成后点击系统通知里的 APK 安装；覆盖安装即可保留课表。</p>';
+    openSheet(html);
+    $('sheetClose').onclick = closeSheet;
+    var dl = $('btnDownloadUpdate');
+    if (dl) dl.onclick = function(){
+      var r = '下载失败';
+      try {
+        if (hasBridge() && window.QingNingSync.downloadUpdate) r = window.QingNingSync.downloadUpdate(info.apkUrl, info.assetName || 'QingNing-Kebiao-update.apk');
+        else { openUrl(info.apkUrl); r = 'ok'; }
+      } catch (e) { r = '下载失败：' + (e && e.message ? e.message : e); }
+      toast(r === 'ok' ? '已开始下载，完成后点系统通知安装' : r);
+      if (r === 'ok') closeSheet();
+    };
+    if ($('btnOpenRelease')) $('btnOpenRelease').onclick = function(){ openUrl(info.apkUrl || info.url); };
+    $('btnOpenRelease2').onclick = function(){ openUrl(info.url || APP_CONFIG.releasePage); };
+    $('btnIgnoreUpdate').onclick = function(){
+      appUpdateIgnoredTag = info.tag || '';
+      try { localStorage.setItem('qingning_ignored_update', appUpdateIgnoredTag); } catch (e) {}
+      $('appUpdateBanner').hidden = true;
+      closeSheet(); toast('已忽略 ' + (info.tag || '该版本'));
+    };
+  }
+  function checkAppUpdate(manual){
+    if (!hasBridge() || !window.QingNingSync.checkUpdate) {
+      if (manual) openUrl(APP_CONFIG.releasePage);
+      return;
+    }
+    var res;
+    try { res = JSON.parse(window.QingNingSync.checkUpdate()); }
+    catch (e) { res = { ok: false, msg: '检查更新失败：' + (e && e.message ? e.message : e) }; }
+    try { localStorage.setItem(APP_UPDATE_KEY, JSON.stringify({ at: Date.now(), latest: res && res.latest, tag: res && res.tag })); } catch (e) {}
+    if (!manual) {
+      if (res && res.ok && res.hasUpdate) showAppUpdateBanner(res);
+      return;
+    }
+    if (!res || !res.ok) { toast((res && res.msg) || '检查更新失败，请稍后重试'); return; }
+    if (!res.hasUpdate) { toast('已是最新版本 v' + (res.current || APP_CONFIG.version)); return; }
+    openAppUpdateSheet(res);
+  }
+  function maybeCheckAppUpdate(){
+    if (!hasBridge() || !window.QingNingSync.checkUpdate) return;
+    try { appUpdateIgnoredTag = localStorage.getItem('qingning_ignored_update') || ''; } catch (e) {}
+    var last = 0;
+    try { var c = JSON.parse(localStorage.getItem(APP_UPDATE_KEY) || '{}'); last = +c.at || 0; } catch (e) {}
+    if (Date.now() - last < 24 * 3600 * 1000) return;
+    setTimeout(function(){ checkAppUpdate(false); }, 1200);
+  }
+
+  window.__qnJumpTo = function(week, day){
+    var w = parseInt(week, 10);
+    if (!(w >= 1)) return;
+    state.week = clampWeek(w);
+    save(); render();
+    var dn = day >= 1 && day <= 7 ? ' · ' + WEEK_NAMES[day - 1] : '';
+    toast('已跳到第 ' + state.week + ' 周' + dn);
+  };
+
   window.__qnSyncDone = function(id, jsonStr){
     if (id !== 'auto') return;
     var res;
     try { res = JSON.parse(jsonStr); } catch (e) { return; }
+    recordSync(res, 'auto');
     if (!res || !res.ok || !res.courses || !res.courses.length) return;
     var metaChanged = false;
     if (res.startDate && /^\d{4}-\d{2}-\d{2}$/.test(res.startDate) && res.startDate !== state.semesterStart) {
@@ -1342,17 +1614,34 @@ html[data-theme="dark"] .ub-btn{background:#201B0B;color:#F0D67A}
         day: dayV, start: startV, end: endV,
         weeks: weeksV.sort(function(a,b){ return a - b; })
       };
+      var hits = [];
+      state.courses.forEach(function(o){
+        if (editingId && o.id === editingId) return;
+        if (o.day !== data.day) return;
+        if (o.start > data.end || data.start > o.end) return;
+        var common = (o.weeks || []).filter(function(w){ return data.weeks.indexOf(w) >= 0; });
+        if (common.length) hits.push({ name: o.name, sec: sectionLabel(o), weeks: common });
+      });
+      if (hits.length) {
+        var msg = '这门课和下面 ' + hits.length + ' 门课在时间上有重叠：\n\n' + hits.map(function(h){
+          return '· 《' + h.name + '》第 ' + h.sec + ' 节（' + weeksLabel(h.weeks) + '）';
+        }).join('\n') + '\n\n仍然保存吗？';
+        if (!confirm(msg)) return;
+      }
       if (editingId) {
         var ex = state.courses.find(function(x){ return x.id === editingId; });
+        snapshotBeforeChange('编辑《' + name + '》');
         if (ex) {
           Object.assign(ex, data);
           if (!ex.manual) ex.pinned = true;
         }
         save(); closeSheet(); render(); toast('已保存');
       } else {
+        snapshotBeforeChange('添加《' + name + '》');
         data.id = uid();
         data.manual = true;
         data.pinned = false;
+        data.demo = false;
         state.courses.push(data);
         save(); closeSheet(); render(); toast('已添加');
       }
@@ -1363,7 +1652,9 @@ html[data-theme="dark"] .ub-btn{background:#201B0B;color:#F0D67A}
   function openWeekPicker(){
     var cw = calcCurrentWeek();
     var html = '<div class="sheet-title"><span>选择周次</span><button class="sheet-close" id="sheetClose" aria-label="关闭">✕</button></div>' +
-      '<p class="sheet-desc">点选要查看的教学周</p><div class="week-grid">';
+      '<p class="sheet-desc">点选要查看的教学周，或直接输入周次跳转</p>' +
+      '<div class="wk-jump"><input type="number" id="wkJumpInput" min="1" max="' + P.MAX_WEEK + '" inputmode="numeric" placeholder="跳到第几周（1-' + P.MAX_WEEK + '）"><button class="mini-btn" id="wkJumpBtn">跳转</button></div>' +
+      '<div class="week-grid">';
     for (var i = 1; i <= P.MAX_WEEK; i++) {
       var n = state.courses.filter(function(c){ return c.weeks.indexOf(i) >= 0; }).length;
       var dot = (i === cw ? '本周 · ' : '') + (n ? n + '门课' : '无课');
@@ -1373,6 +1664,7 @@ html[data-theme="dark"] .ub-btn{background:#201B0B;color:#F0D67A}
     if (cw && state.week !== cw) {
       html += '<button class="btn btn-soft btn-block wk-sheet-foot" id="btnWkCurrent">回到当前周 · 第' + cw + '周</button>';
     }
+    html += '<button class="btn btn-ghost btn-block wk-sheet-foot" id="btnWkFree" style="margin-top:8px">查看第 ' + state.week + ' 周空档</button>';
     openSheet(html);
     $('sheetClose').onclick = closeSheet;
     sheetBody.querySelectorAll('.week-cell').forEach(function(b){
@@ -1383,6 +1675,27 @@ html[data-theme="dark"] .ub-btn{background:#201B0B;color:#F0D67A}
     });
     var bc = $('btnWkCurrent');
     if (bc) bc.onclick = function(){ state.week = cw; save(); closeSheet(); render(); };
+    $('wkJumpBtn').onclick = function(){
+      var v = parseInt($('wkJumpInput').value, 10);
+      if (!(v >= 1 && v <= P.MAX_WEEK)) { toast('请输入 1-' + P.MAX_WEEK + ' 之间的周次'); return; }
+      state.week = v; save(); closeSheet(); render(); toast('已跳到第 ' + v + ' 周');
+    };
+    $('btnWkFree').onclick = function(){ openFreeSlots(state.week); };
+  }
+
+  /* 更新提醒权限状态（设置页与系统授权回调共用） */
+  function updateRemindStateUi(){
+    var box = $('remindState');
+    if (!box || !hasBridge() || !window.QingNingSync.getReminderState) return;
+    var st = {};
+    try { st = JSON.parse(window.QingNingSync.getReminderState() || '{}'); } catch (e) {}
+    var html = '';
+    html += st.notif ? '<span class="ok-dot">●</span> 通知权限已开启' : '<span class="warn-dot">●</span> 通知权限未开启<button class="mini-btn" id="btnGrantNotif">去开启</button>';
+    html += '<br>';
+    html += st.exact ? '<span class="ok-dot">●</span> 定时提醒权限已开启' : '<span class="warn-dot">●</span> 定时提醒权限未开启（可能晚几分钟）<button class="mini-btn" id="btnGrantExact">去开启</button>';
+    box.innerHTML = html;
+    if ($('btnGrantNotif')) $('btnGrantNotif').onclick = function(){ window.QingNingSync.requestNotificationPermission && window.QingNingSync.requestNotificationPermission(); };
+    if ($('btnGrantExact')) $('btnGrantExact').onclick = function(){ window.QingNingSync.requestExactPermission && window.QingNingSync.requestExactPermission(); };
   }
 
   /* ---------------- 设置 ---------------- */
@@ -1393,21 +1706,39 @@ html[data-theme="dark"] .ub-btn{background:#201B0B;color:#F0D67A}
         '<input type="text" inputmode="numeric" maxlength="5" data-pt="' + i + '" value="' + esc(state.periodTimes[i] || '') + '" placeholder="08:00" autocomplete="off" aria-label="第' + (i + 1) + '节开始时间"></div>';
     }
     var cw = calcCurrentWeek();
+    var rb = getRollbackInfo();
+    var lastSync = loadLastSync();
+    var appVersion = APP_CONFIG.version;
+    try { if (hasBridge() && window.QingNingSync.checkUpdate) { /* 版本号展示由原生检查结果补全 */ } } catch (e) {}
     openSheet(
       '<div class="sheet-title"><span>设置</span><button class="sheet-close" id="sheetClose" aria-label="关闭">✕</button></div>' +
       '<p class="sheet-desc">' + (cw ? '按开学日期计算，现在是第 ' + cw + ' 周' : '保存后生效') + '</p>' +
       '<div class="field"><label>开学第一周周一</label><input type="date" id="setStart" value="' + esc(state.semesterStart || '') + '">' +
-        '<p class="field-hint">用来自动定位当前教学周。2026-2027 学年第一学期为 2026-08-31 开课；下学期开学后改成新的周一日期即可（App 里同步新课表后记得同步改这里）。</p></div>' +
+        '<p class="field-hint">用来自动定位当前教学周。2026-2027 学年第一学期为 2026-08-31 开课；同步新课表或查询校历后可自动校准。</p></div>' +
       '<div class="field"><label>每节课开始时间 <span class="opt">默认作息，可按学校作息改</span></label><div class="pt-grid">' + timesHtml + '</div></div>' +
       '<button class="btn btn-primary btn-block" id="btnSaveSettings">保存设置</button>' +
+      '<div class="set-sep"></div>' +
+      '<div class="set-h">课表工具</div>' +
+      '<div class="tool-grid">' +
+        '<button class="tool-btn" id="btnSearchCourses"><b>🔍 搜索课程</b><span>按名称 / 老师 / 教室</span></button>' +
+        '<button class="tool-btn" id="btnFreeSlots"><b>🕳 本周空档</b><span>看看哪些节次没课</span></button>' +
+        '<button class="tool-btn" id="btnConflicts"><b>⚠️ 冲突检查</b><span>同周次同节次重叠</span></button>' +
+        '<button class="tool-btn" id="btnExportIcs"><b>📅 导出 .ics</b><span>导入系统日历</span></button>' +
+        '<button class="tool-btn" id="btnShareImg"><b>🖼 课表长图</b><span>3 种主题可选</span></button>' +
+        (hasBridge() ? '<button class="tool-btn" id="btnExams"><b>📝 考试安排</b><span>排考时间地点座位</span></button>' : '') +
+        (hasBridge() ? '<button class="tool-btn" id="btnGrades"><b>💯 成绩查询</b><span>按学期查看成绩</span></button>' : '') +
+        (hasBridge() ? '<button class="tool-btn" id="btnCalendar"><b>🗓 校历周次</b><span>开学日与各周日期</span></button>' : '') +
+        (hasBridge() ? '<button class="tool-btn" id="btnSyncDiag"><b>🩺 同步诊断</b><span>最近一次同步详情</span></button>' : '') +
+      '</div>' +
       '<div class="set-sep"></div>' +
       '<div class="settings-data">' +
         '<button class="btn btn-ghost" id="btnExport">导出备份</button>' +
         '<button class="btn btn-ghost" id="btnRestoreBackup">恢复备份</button>' +
-        '<button class="btn btn-ghost" id="btnResetTimes">恢复默认作息</button>' +
+        '<button class="btn btn-ghost" id="btnResetTimes">默认作息</button>' +
       '</div>' +
-      '<button class="btn btn-soft btn-block" id="btnShareImg" style="margin-top:10px">生成当前周课表图片</button>' +
-      (hasBridge() ? '<button class="btn btn-soft btn-block" id="btnExams" style="margin-top:10px">查看考试安排</button>' : '') +
+      (rb ? '<button class="btn btn-soft btn-block" id="btnRollback" style="margin-top:8px">↩ 恢复「' + esc(rb.reason || '上次操作') + '」前的课表（' + rb.courses.length + ' 条 · ' + esc(fmtTime(rb.at)) + '）</button>' : '') +
+      '<button class="btn btn-ghost btn-block" id="btnDemo" style="margin-top:8px">载入示例课表（虚构数据，' + DEMO_COURSES.length + ' 门）</button>' +
+      (state.courses.length ? '<button class="btn btn-danger btn-block" id="btnClearAll" style="margin-top:8px">清空全部课程（' + state.courses.length + ' 门）</button>' : '') +
       '<div class="set-sep"></div>' +
       '<div class="set-group"><div class="set-h">外观</div>' +
         '<div class="theme-chips">' +
@@ -1416,16 +1747,26 @@ html[data-theme="dark"] .ub-btn{background:#201B0B;color:#F0D67A}
           '<button class="chip' + (state.theme === 'dark' ? ' on' : '') + '" data-theme-set="dark">深色</button>' +
         '</div></div>' +
       '<div class="set-group"><div class="set-h">课表更新</div>' +
-        '<label class="set-row"><span>打开时自动检查更新<em>每 12 小时最多一次，有变化会在顶部提示，不自动改动课表</em></span>' +
-        '<input type="checkbox" id="setAutoCheck"' + (state.autoCheck ? ' checked' : '') + '></label></div>' +
+        '<label class="set-row"><span>打开时自动检查课表更新<em>每 12 小时最多一次，有变化会在顶部提示，不自动改动课表</em></span>' +
+        '<input type="checkbox" id="setAutoCheck"' + (state.autoCheck ? ' checked' : '') + '></label>' +
+        (lastSync ? '<div class="sync-mini">上次同步：' + (lastSync.ok ? '<span class="ok-dot">成功</span>' : '<span class="warn-dot">失败</span>') + ' · ' + esc(fmtTime(lastSync.at)) + (lastSync.count ? ' · ' + lastSync.count + ' 条' : '') + (lastSync.elapsedMs ? ' · ' + Math.round(lastSync.elapsedMs / 100) / 10 + ' 秒' : '') + '</div>' : '') +
+        '</div>' +
+      '<div class="set-group"><div class="set-h">App 版本与更新</div>' +
+        '<div class="about-row"><span>当前版本 <b>v' + esc(appVersion) + '</b></span><button class="mini-btn" id="btnCheckAppUpdate">检查新版本</button></div>' +
+        '<div class="about-links">' +
+          '<button class="mini-btn" id="btnOpenRepo">GitHub 仓库</button>' +
+          '<button class="mini-btn" id="btnPrivacy">隐私与数据说明</button>' +
+        '</div></div>' +
       '<div class="set-group"><div class="set-h">上课提醒</div>' +
         '<label class="set-row"><span>课前通知<em>在课程开始前发一条通知提醒（需要通知权限）</em></span>' +
         '<input type="checkbox" id="setReminder"' + (state.reminderEnabled ? ' checked' : '') + '></label>' +
         '<div class="field"><label>提前时间</label><select id="setLead">' +
           [5, 10, 15, 20, 30, 60].map(function(n){ return '<option value="' + n + '"' + ((+state.reminderLead) === n ? ' selected' : '') + '>提前 ' + n + ' 分钟</option>'; }).join('') +
         '</select></div>' +
-        '<div class="remind-state" id="remindState"></div></div>' +
-      (state.courses.length ? '<button class="btn btn-danger btn-block" id="btnClearAll" style="margin-top:10px">清空全部课程（' + state.courses.length + ' 门）</button>' : '')
+        '<div class="remind-state" id="remindState"></div>' +
+        (hasBridge() ? '<button class="btn btn-ghost btn-block" id="btnBgGuide" style="margin-top:8px">提醒收不到？查看国产手机自启动 / 省电设置</button>' : '') +
+        '</div>' +
+      '<p class="field-hint" style="text-align:center;margin-top:4px">' + esc(APP_CONFIG.name) + ' 是第三方开源工具，与学校官方无关 · MIT License</p>'
     );
     $('sheetClose').onclick = closeSheet;
 
@@ -1455,7 +1796,7 @@ html[data-theme="dark"] .ub-btn{background:#201B0B;color:#F0D67A}
     };
 
     $('btnExport').onclick = function(){
-      var data = { school: '烟台南山学院', type: 'qingning-backup', exportedAt: new Date().toISOString(), courses: state.courses };
+      var data = { school: APP_CONFIG.schoolName, type: 'qingning-backup', version: 3, exportedAt: new Date().toISOString(), courses: state.courses };
       var blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
       var now = new Date();
       var ds = now.getFullYear() + ('0' + (now.getMonth() + 1)).slice(-2) + ('0' + now.getDate()).slice(-2);
@@ -1469,9 +1810,37 @@ html[data-theme="dark"] .ub-btn{background:#201B0B;color:#F0D67A}
       toast('已导出备份文件');
     };
 
+    $('btnRestoreBackup').onclick = function(){
+      var inp = document.createElement('input');
+      inp.type = 'file'; inp.accept = '.json,application/json';
+      inp.onchange = function(){
+        var f = inp.files && inp.files[0];
+        if (!f) return;
+        var rd = new FileReader();
+        rd.onload = function(){
+          try {
+            var list = P.parseText(String(rd.result || ''));
+            if (!list || !list.length) throw new Error('文件里没有识别到课程');
+            if (!confirm('用备份恢复课表？将替换现有 ' + state.courses.length + ' 门课（备份中有 ' + list.length + ' 条排课）')) return;
+            snapshotBeforeChange('恢复备份');
+            state.courses = list.map(freshCourse);
+            save(); closeSheet(); render(); toast('已从备份恢复 ' + list.length + ' 条');
+          } catch (err) {
+            toast('恢复失败：' + (err && err.message ? err.message : err));
+          }
+        };
+        rd.readAsText(f, 'utf-8');
+      };
+      inp.click();
+    };
+
+    if ($('btnRollback')) $('btnRollback').onclick = rollbackLastChange;
+    $('btnDemo').onclick = loadDemoCourses;
+
     var clearBtn = $('btnClearAll');
     if (clearBtn) clearBtn.onclick = function(){
-      if (!confirm('确定清空全部 ' + state.courses.length + ' 门课程吗？此操作不可恢复。')) return;
+      if (!confirm('确定清空全部 ' + state.courses.length + ' 门课程吗？清空后可以用设置里的「恢复上一次操作前课表」找回。')) return;
+      snapshotBeforeChange('清空全部课程');
       state.courses = [];
       save(); closeSheet(); render(); toast('已清空全部课程');
     };
@@ -1488,8 +1857,8 @@ html[data-theme="dark"] .ub-btn{background:#201B0B;color:#F0D67A}
 
     $('setAutoCheck').onchange = function(){
       state.autoCheck = this.checked; save();
-      if (this.checked) { toast('已开启自动检查更新'); maybeAutoCheck(); }
-      else toast('已关闭自动检查更新');
+      if (this.checked) { toast('已开启自动检查课表更新'); maybeAutoCheck(); }
+      else toast('已关闭自动检查课表更新');
     };
 
     $('setLead').onchange = function(){
@@ -1512,46 +1881,291 @@ html[data-theme="dark"] .ub-btn{background:#201B0B;color:#F0D67A}
       updateRemindStateUi(); pushReminders();
     };
 
-    function updateRemindStateUi(){
-      var box = $('remindState');
-      if (!box || !hasBridge() || !window.QingNingSync.getReminderState) return;
-      var st = {};
-      try { st = JSON.parse(window.QingNingSync.getReminderState() || '{}'); } catch (e) {}
-      var html = '';
-      html += st.notif ? '<span class="ok-dot">●</span> 通知权限已开启' : '<span class="warn-dot">●</span> 通知权限未开启<button class="mini-btn" id="btnGrantNotif">去开启</button>';
-      html += '<br>';
-      html += st.exact ? '<span class="ok-dot">●</span> 定时提醒权限已开启' : '<span class="warn-dot">●</span> 定时提醒权限未开启（可能晚几分钟）<button class="mini-btn" id="btnGrantExact">去开启</button>';
-      box.innerHTML = html;
-      if ($('btnGrantNotif')) $('btnGrantNotif').onclick = function(){ window.QingNingSync.requestNotificationPermission && window.QingNingSync.requestNotificationPermission(); };
-      if ($('btnGrantExact')) $('btnGrantExact').onclick = function(){ window.QingNingSync.requestExactPermission && window.QingNingSync.requestExactPermission(); };
-    }
     if (hasBridge()) updateRemindStateUi();
 
-    $('btnShareImg').onclick = shareTimetableImage;
+    $('btnSearchCourses').onclick = openSearch;
+    $('btnFreeSlots').onclick = function(){ openFreeSlots(state.week); };
+    $('btnConflicts').onclick = openConflicts;
+    $('btnExportIcs').onclick = exportIcs;
+    $('btnShareImg').onclick = openShareThemePicker;
     if ($('btnExams')) $('btnExams').onclick = openExams;
+    if ($('btnGrades')) $('btnGrades').onclick = openGrades;
+    if ($('btnCalendar')) $('btnCalendar').onclick = openCalendar;
+    if ($('btnSyncDiag')) $('btnSyncDiag').onclick = openSyncDiagnostics;
+    $('btnCheckAppUpdate').onclick = function(){ checkAppUpdate(true); };
+    $('btnOpenRepo').onclick = function(){ openUrl(APP_CONFIG.repoPage); };
+    $('btnPrivacy').onclick = openPrivacySheet;
+    if ($('btnBgGuide')) $('btnBgGuide').onclick = openBackgroundGuide;
+  }
 
-    $('btnRestoreBackup').onclick = function(){
-      var inp = document.createElement('input');
-      inp.type = 'file'; inp.accept = '.json,application/json';
-      inp.onchange = function(){
-        var f = inp.files && inp.files[0];
-        if (!f) return;
-        var rd = new FileReader();
-        rd.onload = function(){
-          try {
-            var list = P.parseText(String(rd.result || ''));
-            if (!list || !list.length) throw new Error('文件里没有识别到课程');
-            if (!confirm('用备份恢复课表？将替换现有 ' + state.courses.length + ' 门课（备份中有 ' + list.length + ' 条排课）')) return;
-            state.courses = list.map(freshCourse);
-            save(); closeSheet(); render(); toast('已从备份恢复 ' + list.length + ' 条');
-          } catch (err) {
-            toast('恢复失败：' + (err && err.message ? err.message : err));
-          }
-        };
-        rd.readAsText(f, 'utf-8');
-      };
-      inp.click();
+  /* ---------------- 示例课表 / 搜索 / 空档 / 冲突 / ICS / 主题长图 ---------------- */
+  function loadDemoCourses(){
+    if (state.courses.length && !confirm('载入示例课表会替换当前 ' + state.courses.length + ' 门课（可恢复上一次操作前的课表），继续吗？')) return;
+    snapshotBeforeChange('载入示例课表');
+    state.courses = DEMO_COURSES.map(function(c, i){
+      var o = freshCourse(c); o.demo = true; return o;
+    });
+    var nw = calcCurrentWeek(); if (nw) state.week = nw;
+    save(); closeSheet(); render(); toast('已载入 ' + state.courses.length + ' 门虚构示例课，同步真实课表后会替换');
+  }
+
+  function openSearch(){
+    openSheet(
+      '<div class="sheet-title"><span>搜索课程</span><button class="sheet-close" id="sheetClose" aria-label="关闭">✕</button></div>' +
+      '<div class="field"><input id="searchInput" placeholder="输入课程名、老师或教室" autocomplete="off"></div>' +
+      '<div id="searchResults"></div>'
+    );
+    $('sheetClose').onclick = closeSheet;
+    function run(){
+      var q = ($('searchInput').value || '').trim().toLowerCase();
+      var box = $('searchResults');
+      if (!q) { box.innerHTML = '<p class="sheet-desc">共 ' + state.courses.length + ' 门课，输入关键词开始搜索。</p>'; return; }
+      var hits = state.courses.filter(function(c){
+        return String(c.name + ' ' + (c.teacher || '') + ' ' + (c.room || '')).toLowerCase().indexOf(q) >= 0;
+      });
+      if (!hits.length) { box.innerHTML = '<div class="exam-empty">没有找到匹配的课程</div>'; return; }
+      hits.sort(function(a,b){ return a.day - b.day || a.start - b.start; });
+      var html = '<p class="sheet-desc">找到 ' + hits.length + ' 条排课</p><div class="search-list">';
+      hits.forEach(function(c){
+        html += '<button class="search-item" data-id="' + esc(c.id) + '">' +
+          '<span class="si-name">' + esc(c.name) + '</span>' +
+          '<span class="si-meta">' + WEEK_NAMES[c.day - 1] + ' ' + sectionLabel(c) + ' · ' + esc(weeksLabel(c.weeks)) + (c.room ? ' · ' + esc(c.room) : '') + (c.teacher ? ' · ' + esc(c.teacher) : '') + '</span></button>';
+      });
+      html += '</div>';
+      box.innerHTML = html;
+      Array.prototype.forEach.call(box.querySelectorAll('.search-item'), function(b){
+        b.onclick = function(){ openDetail(b.dataset.id); };
+      });
+    }
+    $('searchInput').addEventListener('input', run);
+    setTimeout(function(){ var el = $('searchInput'); if (el) el.focus(); }, 120);
+    run();
+  }
+
+  function findFreeSlots(week){
+    var busy = {};
+    state.courses.forEach(function(c){
+      if (c.weeks.indexOf(week) < 0) return;
+      for (var p = c.start; p <= c.end; p++) busy[c.day + '|' + p] = 1;
+    });
+    var out = [];
+    for (var d = 1; d <= 7; d++) {
+      var ranges = [], start = 0;
+      for (var p = 1; p <= 12; p++) {
+        var free = !busy[d + '|' + p];
+        if (free && !start) start = p;
+        if (start && (!free || p === 12)) {
+          var end = free && p === 12 ? 12 : p - 1;
+          ranges.push([start, end]);
+          start = 0;
+        }
+      }
+      out.push({ day: d, ranges: ranges });
+    }
+    return out;
+  }
+
+  function openFreeSlots(week){
+    var data = findFreeSlots(week);
+    var totalBusy = 0;
+    state.courses.forEach(function(c){ if (c.weeks.indexOf(week) >= 0) totalBusy += (c.end - c.start + 1); });
+    var html = '<div class="sheet-title"><span>第 ' + week + ' 周空档</span><button class="sheet-close" id="sheetClose" aria-label="关闭">✕</button></div>' +
+      '<p class="sheet-desc">每天第 1-12 节中没课的时段 · 本周共 ' + (84 - totalBusy) + ' 个空闲节次 · 点某天可回课表添加课程</p>';
+    data.forEach(function(x){
+      var txt = '全天没课';
+      if (x.ranges.length) {
+        txt = x.ranges.map(function(r){ return '第' + r[0] + (r[1] > r[0] ? '-' + r[1] : '') + '节'; }).join('、');
+      } else txt = '全满';
+      html += '<button class="free-row" data-day="' + x.day + '"><b>' + WEEK_NAMES[x.day - 1] + '</b><span>' + txt + '</span></button>';
+    });
+    openSheet(html);
+    $('sheetClose').onclick = closeSheet;
+    Array.prototype.forEach.call(sheetBody.querySelectorAll('.free-row'), function(b){
+      b.onclick = function(){ closeSheet(); var d = +b.dataset.day; openForm(null, { day: d, period: 1 }); };
+    });
+  }
+
+  function computeConflicts(){
+    var pairs = [];
+    for (var i = 0; i < state.courses.length; i++) {
+      for (var j = i + 1; j < state.courses.length; j++) {
+        var a = state.courses[i], b = state.courses[j];
+        if (a.day !== b.day) continue;
+        if (a.start > b.end || b.start > a.end) continue;
+        var common = (a.weeks || []).filter(function(w){ return (b.weeks || []).indexOf(w) >= 0; });
+        if (common.length) pairs.push({ a: a, b: b, weeks: common });
+      }
+    }
+    return pairs;
+  }
+
+  function openConflicts(){
+    var pairs = computeConflicts();
+    var html = '<div class="sheet-title"><span>课表冲突检查</span><button class="sheet-close" id="sheetClose" aria-label="关闭">✕</button></div>';
+    if (!pairs.length) {
+      html += '<div class="up-to-date">✅ 没有发现同周次、同节次的课程重叠</div>';
+    } else {
+      html += '<p class="sheet-desc">发现 ' + pairs.length + ' 处重叠（同一天、节次有交集、周次有交集）：</p>';
+      pairs.forEach(function(p){
+        html += '<div class="conflict-item">' +
+          '<div><b>' + esc(p.a.name) + '</b> <span>' + WEEK_NAMES[p.a.day - 1] + ' ' + sectionLabel(p.a) + (p.a.room ? ' · ' + esc(p.a.room) : '') + '</span></div>' +
+          '<div class="conflict-vs">↕ 与《' + esc(p.b.name) + '》' + sectionLabel(p.b) + (p.b.room ? ' · ' + esc(p.b.room) : '') + ' 重叠</div>' +
+          '<div class="conflict-wk">重叠周次：' + esc(weeksLabel(p.weeks)) + '</div></div>';
+      });
+      html += '<p class="field-hint">单双周不同或周次不重叠的课程不算冲突；如果是调课/临时补课，可以在对应课程详情里编辑周次。</p>';
+    }
+    openSheet(html);
+    $('sheetClose').onclick = closeSheet;
+  }
+
+  function exportIcs(){
+    if (!state.courses.length) { toast('还没有课程，先导入或添加课程'); return; }
+    function pad2(n){ return ('0' + n).slice(-2); }
+    function toUtc(y, m, d, hh, mm){
+      var dt = new Date(Date.UTC(y, m - 1, d, hh - 8, mm || 0, 0));
+      return dt.getUTCFullYear() + pad2(dt.getUTCMonth() + 1) + pad2(dt.getUTCDate()) + 'T' + pad2(dt.getUTCHours()) + pad2(dt.getUTCMinutes()) + '00Z';
+    }
+    function icsEsc(s){ return String(s || '').replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n'); }
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(state.semesterStart || '');
+    if (!m) { toast('请先在设置里填写开学第一周周一'); return; }
+    var base = new Date(+m[1], +m[2] - 1, +m[3]);
+    function endTime(c){
+      var t = state.periodTimes[c.end] || '';
+      if (isTimeStr(t)) {
+        var hm = padTime(t).split(':');
+        return { h: +hm[0], m: +hm[1] };
+      }
+      var st = state.periodTimes[c.start - 1] || '08:00';
+      if (!isTimeStr(st)) st = '08:00';
+      var hs = padTime(st).split(':');
+      var total = +hs[0] * 60 + +hs[1] + 45 * (c.end - c.start + 1);
+      return { h: Math.floor(total / 60) % 24, m: total % 60 };
+    }
+    var lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//QingNing Kebiao//CN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'X-WR-CALNAME:' + icsEsc(APP_CONFIG.name + ' 课表'), 'X-WR-TIMEZONE:Asia/Shanghai'];
+    var stamp = toUtc(new Date().getFullYear(), new Date().getMonth() + 1, new Date().getDate(), new Date().getHours(), new Date().getMinutes());
+    var count = 0;
+    state.courses.forEach(function(c){
+      var startT = state.periodTimes[c.start - 1] || '08:00';
+      if (!isTimeStr(startT)) startT = '08:00';
+      var hm = padTime(startT).split(':');
+      var et = endTime(c);
+      (c.weeks || []).forEach(function(w){
+        var d = new Date(base.getFullYear(), base.getMonth(), base.getDate() + (w - 1) * 7 + (c.day - 1));
+        var y = d.getFullYear(), mo = d.getMonth() + 1, da = d.getDate();
+        lines.push('BEGIN:VEVENT');
+        lines.push('UID:' + c.id + '-' + w + '@qingning-kebiao');
+        lines.push('DTSTAMP:' + stamp);
+        lines.push('DTSTART:' + toUtc(y, mo, da, +hm[0], +hm[1]));
+        lines.push('DTEND:' + toUtc(y, mo, da, et.h, et.m));
+        lines.push('SUMMARY:' + icsEsc(c.name));
+        lines.push('LOCATION:' + icsEsc(c.room || ''));
+        lines.push('DESCRIPTION:' + icsEsc((c.teacher ? '教师：' + c.teacher + '；' : '') + '第' + w + '周 ' + sectionLabel(c)));
+        lines.push('END:VEVENT');
+        count++;
+      });
+    });
+    lines.push('END:VCALENDAR');
+    var content = lines.join('\r\n') + '\r\n';
+    var name = APP_CONFIG.name + '课表.ics';
+    if (hasBridge() && window.QingNingSync.saveTextFile) {
+      var r = window.QingNingSync.saveTextFile(name, content, 'text/calendar');
+      toast(r === 'ok' ? '已导出到「下载/青柠课表」目录，可用系统日历打开导入' : r);
+    } else {
+      var blob = new Blob([content], { type: 'text/calendar;charset=utf-8' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob); a.download = name;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function(){ URL.revokeObjectURL(a.href); }, 3000);
+      toast('已导出 ' + count + ' 条日程到 .ics 文件');
+    }
+  }
+
+  function openShareThemePicker(){
+    openSheet(
+      '<div class="sheet-title"><span>选择课表长图风格</span><button class="sheet-close" id="sheetClose" aria-label="关闭">✕</button></div>' +
+      '<p class="sheet-desc">生成当前第 ' + state.week + ' 周的课表长图，可保存相册并分享</p>' +
+      '<div class="theme-pick-grid">' +
+        '<button class="theme-card light" data-share-theme="light"><span class="tc-prev"><i></i><i></i><i></i></span><b>清新浅色</b><em>白底亮色，适合白天</em></button>' +
+        '<button class="theme-card dark" data-share-theme="dark"><span class="tc-prev"><i></i><i></i><i></i></span><b>夜间深色</b><em>深绿底，省电护眼</em></button>' +
+        '<button class="theme-card lime" data-share-theme="lime"><span class="tc-prev"><i></i><i></i><i></i></span><b>青柠渐变</b><em>品牌绿，清新有活力</em></button>' +
+      '</div>'
+    );
+    $('sheetClose').onclick = closeSheet;
+    Array.prototype.forEach.call(sheetBody.querySelectorAll('[data-share-theme]'), function(b){
+      b.onclick = function(){ shareTheme = b.getAttribute('data-share-theme'); closeSheet(); shareTimetableImage(); };
+    });
+  }
+
+  function openPrivacySheet(){
+    openSheet(
+      '<div class="sheet-title"><span>隐私与数据说明</span><button class="sheet-close" id="sheetClose" aria-label="关闭">✕</button></div>' +
+      '<div class="privacy-box">' +
+        '<p><b>1. 数据只保存在本机</b><br>课表、作息、提醒设置保存在手机本地；没有开发者服务器，也不会上传到任何第三方统计或广告平台。</p>' +
+        '<p><b>2. 账号与密码</b><br>只有你在「在线同步」里主动填写账号并勾选「记住」时，才会保存学号和用 Android Keystore（AES-GCM）加密后的密码在本机；不勾选则不保存密码，只保留学号和学期。</p>' +
+        '<p><b>3. 联网用途</b><br>在线同步、考试、成绩、校历只会直接连接喜鹊儿/青果云官方接口；检查 App 新版本会连接 GitHub Releases API。除此之外不发起网络请求。</p>' +
+        '<p><b>4. 公开仓库与示例数据</b><br>本仓库不包含任何真实学生学号、姓名或真实课表；首次启动为空课表，示例课表为虚构数据。</p>' +
+        '<p><b>5. 免责声明</b><br>青柠课表是第三方开源工具，与烟台南山学院及喜鹊儿官方无关。课表数据仅供个人学习生活参考，请以学校教务系统为准。</p>' +
+      '</div>' +
+      '<button class="btn btn-ghost btn-block" id="btnOpenPrivacyWeb" style="margin-top:10px">在浏览器查看完整文档</button>'
+    );
+    $('sheetClose').onclick = closeSheet;
+    $('btnOpenPrivacyWeb').onclick = function(){ openUrl(APP_CONFIG.privacyPage); };
+  }
+
+  function openBackgroundGuide(){
+    var phone = '';
+    try { phone = (navigator.userAgent || ''); } catch (e) {}
+    var brand = '通用安卓手机';
+    if (/MIUI|HyperOS|Xiaomi/i.test(phone)) brand = '小米 / Redmi（MIUI / HyperOS）';
+    else if (/HUAWEI|HarmonyOS|HONOR|MagicOS/i.test(phone)) brand = '华为 / 荣耀';
+    else if (/OPPO|ColorOS|OnePlus|Realme/i.test(phone)) brand = 'OPPO / 一加 / 真我';
+    else if (/vivo|OriginOS|iQOO/i.test(phone)) brand = 'vivo / iQOO';
+    var tips = {
+      '小米 / Redmi（MIUI / HyperOS）': '设置 → 应用设置 → 应用管理 → 青柠课表 → 省电策略选「无限制」→ 自启动打开；最近任务里下拉卡片锁定。',
+      '华为 / 荣耀': '设置 → 应用和服务 → 应用启动管理 → 青柠课表关闭「自动管理」，勾选允许自启动、关联启动、后台活动；电池优化设为「不允许」。',
+      'OPPO / 一加 / 真我': '设置 → 电池 → 应用耗电管理 → 青柠课表 → 允许完全后台行为 + 允许自启动；最近任务锁定。',
+      'vivo / iQOO': '设置 → 电池 → 后台耗电管理 → 青柠课表 → 允许后台高耗电；i管家 → 应用管理 → 自启动管理打开；最近任务锁定。',
+      '通用安卓手机': '设置 → 应用 → 青柠课表 → 电池 → 不受限制；允许自启动/后台活动；在最近任务中锁定应用。'
     };
+    openSheet(
+      '<div class="sheet-title"><span>提醒收不到？</span><button class="sheet-close" id="sheetClose" aria-label="关闭">✕</button></div>' +
+      '<p class="sheet-desc">识别到当前设备：<b>' + esc(brand) + '</b>。国产系统默认会限制后台，请按下面步骤放开青柠课表：</p>' +
+      '<div class="guide-box"><b>1. 电池 / 省电</b><p>' + esc(tips[brand] || tips['通用安卓手机']) + '</p></div>' +
+      '<div class="guide-box"><b>2. 通知权限</b><p>设置 → 通知 → 青柠课表 → 允许通知，并打开「锁屏通知」「悬浮通知」。</p></div>' +
+      '<div class="guide-box"><b>3. 定时提醒</b><p>设置 → 应用 → 特殊应用权限 → 闹钟和提醒 → 允许青柠课表（Android 12+）。</p></div>' +
+      '<button class="btn btn-soft btn-block" id="btnOpenBattery" style="margin-top:8px">打开系统电池优化设置</button>' +
+      '<button class="btn btn-ghost btn-block" id="btnOpenAppSet" style="margin-top:8px">打开本应用系统设置</button>'
+    );
+    $('sheetClose').onclick = closeSheet;
+    $('btnOpenBattery').onclick = function(){ if (window.QingNingSync.openBatterySettings) window.QingNingSync.openBatterySettings(); else toast('请在系统设置中允许后台运行'); };
+    $('btnOpenAppSet').onclick = function(){ if (window.QingNingSync.openAppSettings) window.QingNingSync.openAppSettings(); else toast('请打开系统设置'); };
+  }
+
+  function openSyncDiagnostics(){
+    var d = loadLastSync();
+    var html = '<div class="sheet-title"><span>同步诊断</span><button class="sheet-close" id="sheetClose" aria-label="关闭">✕</button></div>';
+    if (!d) {
+      html += '<div class="exam-empty">还没有同步记录<br><span style="font-size:11px">在「导入」里在线同步一次后，这里会显示耗时、重试次数和接口状态</span></div>';
+    } else {
+      var acc = getAccount();
+      html += '<div class="diag-box">' +
+        '<div class="diag-row"><span>结果</span><b class="' + (d.ok ? 'ok-dot' : 'warn-dot') + '">' + (d.ok ? '成功' : '失败') + '</b></div>' +
+        '<div class="diag-row"><span>时间</span><b>' + esc(fmtTime(d.at)) + '</b></div>' +
+        '<div class="diag-row"><span>方式</span><b>' + (d.mode === 'auto' ? '自动检查' : '手动同步') + '</b></div>' +
+        (d.term ? '<div class="diag-row"><span>学期代码</span><b>' + esc(d.term) + '</b></div>' : '') +
+        (d.count ? '<div class="diag-row"><span>课程数</span><b>' + d.count + ' 条</b></div>' : '') +
+        (d.elapsedMs ? '<div class="diag-row"><span>总耗时</span><b>' + (Math.round(d.elapsedMs / 100) / 10) + ' 秒</b></div>' : '') +
+        (d.httpRequests != null ? '<div class="diag-row"><span>HTTP 请求</span><b>' + d.httpRequests + ' 次</b></div>' : '') +
+        (d.retries != null ? '<div class="diag-row"><span>失败重试</span><b>' + d.retries + ' 次</b></div>' : '') +
+        (d.okWeeks != null ? '<div class="diag-row"><span>成功周数</span><b>' + d.okWeeks + ' 周</b></div>' : '') +
+        (d.maxWeek != null ? '<div class="diag-row"><span>最大教学周</span><b>' + d.maxWeek + ' 周</b></div>' : '') +
+        (d.msg ? '<div class="diag-row"><span>错误信息</span><b class="warn-dot">' + esc(d.msg) + '</b></div>' : '') +
+        '</div>';
+      if (acc.user) html += '<p class="field-hint">当前账号：' + esc(acc.user.substring(0, 3)) + '****' + esc(acc.user.slice(-2)) + ' · 密码已加密/未保存 · 不记录任何请求明文</p>';
+    }
+    html += '<p class="field-hint">同步失败通常是学校接口临时维护或网络波动。本页只记录元数据（耗时、重试、条数），不会记录密码或接口明文。</p>';
+    openSheet(html);
+    $('sheetClose').onclick = closeSheet;
   }
 
   /* ---------------- 导入 / 更新 ---------------- */
@@ -1573,7 +2187,7 @@ html[data-theme="dark"] .ub-btn{background:#201B0B;color:#F0D67A}
           '<div class="field"><label>学号</label><input type="text" id="syncUser" inputmode="numeric" autocomplete="off" placeholder="2024xxxxxxxx" spellcheck="false"></div>' +
           '<div class="field"><label>密码 <span class="opt">喜鹊儿登录密码</span></label><input type="password" id="syncPass" autocomplete="off" placeholder="密码"></div>' +
           '<div class="field"><label>学期代码 <span class="opt">20260 = 2026-2027 学年第 1 学期</span></label><input type="text" id="syncTerm" inputmode="numeric" maxlength="5" autocomplete="off" placeholder="20260" spellcheck="false"></div>' +
-          '<label class="sync-remember"><input type="checkbox" id="syncRemember" checked> 记住学号密码（只保存在这台手机上，可随时取消）</label>' +
+          '<label class="sync-remember"><input type="checkbox" id="syncRemember" checked> 记住学号密码（Android Keystore 加密后只保存在这台手机上，可随时取消）</label>' +
           '<button class="btn btn-primary btn-block" id="btnSyncNow">立即同步</button>' +
           '<div class="sync-status" id="syncStatus"></div>' +
         '</div>' +
@@ -1612,9 +2226,10 @@ html[data-theme="dark"] .ub-btn{background:#201B0B;color:#F0D67A}
         if (!pass) { toast('先填喜鹊儿密码'); return; }
         if (!/^\d{5}$/.test(term)) { toast('学期代码是 5 位数字，如 20260'); return; }
         var btn = $('btnSyncNow'), st = $('syncStatus');
-        btn.disabled = true; btn.textContent = '同步中…（约 15 秒）';
+        btn.disabled = true; btn.textContent = '同步中…（约 20-40 秒）';
         st.className = 'sync-status show work';
-        st.textContent = '正在登录喜鹊儿并拉取整周课表，请不要关闭页面…';
+        st.textContent = '正在登录喜鹊儿并拉取整学期课表；网络波动会自动重试，请不要关闭页面…';
+        syncStartAt = Date.now();
         try { window.QingNingSync.saveAccount(user, rem ? pass : '', term, rem); } catch (e) {}
         setTimeout(function(){
           var res;
@@ -1624,14 +2239,15 @@ html[data-theme="dark"] .ub-btn{background:#201B0B;color:#F0D67A}
             res = { ok: false, msg: '同步失败：' + (e && e.message ? e.message : e) };
           }
           btn.disabled = false; btn.textContent = '立即同步';
+          recordSync(res, 'manual');
           if (!res || !res.ok) {
             st.className = 'sync-status show err';
-            st.textContent = (res && res.msg) ? res.msg : '同步失败，请检查网络后重试';
+            st.textContent = ((res && res.msg) ? res.msg : '同步失败，请检查网络后重试') + '（已记录到 设置 → 同步诊断）';
             return;
           }
           if (!res.courses || !res.courses.length) {
             st.className = 'sync-status show err';
-            st.textContent = '没有取到课程，请确认账号下有课表';
+            st.textContent = '没有取到课程，请确认账号下有课表，或检查学期代码是否填对';
             return;
           }
           if (res.startDate && /^\d{4}-\d{2}-\d{2}$/.test(res.startDate)) {
@@ -1640,10 +2256,14 @@ html[data-theme="dark"] .ub-btn{background:#201B0B;color:#F0D67A}
             try { window.QingNingSync.saveAccount(user, rem ? pass : '', term, rem); } catch (e) {}
             save(); render();
           }
+          var dg = res.diagnostics || {};
+          var diagText = dg.elapsedMs ? '耗时 ' + (Math.round(dg.elapsedMs / 100) / 10) + ' 秒' + (dg.retries ? ' · 重试 ' + dg.retries + ' 次' : '') : '';
           st.className = 'sync-status show ok';
-          st.textContent = '已取到 ' + res.courses.length + ' 条排课' + (res.xm ? '（' + res.xm + ' · ' + (res.xxmc || '') + '）' : '') + '，核对下方变化后点“应用更新”。';
+          st.textContent = '已取到 ' + res.courses.length + ' 条排课' + (res.xm ? '（' + res.xm + ' · ' + (res.xxmc || '') + '）' : '') +
+            (diagText ? '，' + diagText : '') + '。核对下方变化后点“应用更新”。';
           var payload = JSON.stringify({ courses: res.courses, term: res.term, source: 'xiqueer' });
           try { $('importText').value = payload; } catch (e) {}
+          try { if ($('syncTerm')) $('syncTerm').value = term; } catch (e) {}
           doParse(payload);
         }, 80);
       };
@@ -1704,13 +2324,151 @@ html[data-theme="dark"] .ub-btn{background:#201B0B;color:#F0D67A}
     $('sheetClose').onclick = closeSheet;
   }
 
+  /* ---------------- 成绩查询 ---------------- */
+  var GRADE_LABELS = {
+    kcmc: '课程', kcdm: '课程代码', kch: '课序号', xf: '学分', cj: '成绩', zcj: '总评', zf: '总分',
+    cjps: '平时成绩', cjqm: '期末成绩', cjks: '考试成绩', jd: '绩点', bkcj: '补考成绩', cxbj: '重修标记',
+    ksxz: '考试性质', kkbm: '开课学院', kkxy: '开课学院', xnxq: '学期', xm: '姓名', xh: '学号',
+    pscj: '平时成绩', qmcj: '期末成绩', sycj: '实验成绩', zpcj: '总评成绩', cjlj: '成绩等级', bz: '备注',
+    skbjdm: '教学班', gh: '工号', jsxm: '教师', js: '教师', kcmc_en: '英文课程名', kcxz: '课程性质', kclb: '课程类别'
+  };
+  function gradeLabel(k){
+    if (GRADE_LABELS[k]) return GRADE_LABELS[k];
+    var lower = String(k || '').toLowerCase();
+    if (/kcmc|course/.test(lower)) return '课程';
+    if (/cj|score|grade/.test(lower) && !/ps|qm|sy|zc/.test(lower)) return '成绩';
+    if (/xf|credit/.test(lower)) return '学分';
+    if (/jd|gpa|point/.test(lower)) return '绩点';
+    if (/xm|name/.test(lower)) return '名称';
+    return k;
+  }
+  function openGrades(){
+    if (!hasBridge() || !window.QingNingSync.grades) { toast('成绩查询在手机 App 内可用'); return; }
+    var acc = getAccount();
+    if (!acc.user || !acc.pass) { toast('请先在「导入」里填学号密码并同步一次'); return; }
+    openSheet(
+      '<div class="sheet-title"><span>成绩查询</span><button class="sheet-close" id="sheetClose" aria-label="关闭">✕</button></div>' +
+      '<p class="sheet-desc" id="gradeLoading">正在查询各学期成绩，课程较多时需要约 10-30 秒，请稍等…</p>'
+    );
+    $('sheetClose').onclick = closeSheet;
+    setTimeout(function(){
+      var res;
+      try { res = JSON.parse(window.QingNingSync.grades(acc.user, acc.pass, '')); } catch (e) { res = { ok: false, msg: '查询失败：' + (e && e.message ? e.message : e) }; }
+      renderGrades(res);
+    }, 80);
+  }
+  function renderGrades(res){
+    var html = '<div class="sheet-title"><span>成绩查询</span><button class="sheet-close" id="sheetClose" aria-label="关闭">✕</button></div>';
+    if (!res || !res.ok) {
+      html += '<div class="preview err">' + esc((res && res.msg) || '查询成绩失败，请检查网络后重试') + '</div>';
+    } else if (!res.grades || !res.grades.length) {
+      html += '<div class="exam-empty">还没有查到成绩记录<br><span style="font-size:11px">新生或学校尚未公布成绩时属正常；如果教务系统已经出了成绩，请稍后再试。</span></div>';
+    } else {
+      html += '<p class="sheet-desc">共 ' + res.grades.length + ' 条教学班成绩 · 来自喜鹊儿教务' + (res.xm ? '（' + esc(res.xm) + '）' : '') + '</p>';
+      var lastTerm = '';
+      res.grades.forEach(function(g){
+        var termLabel = g.termName || g.term || '';
+        if (termLabel && termLabel !== lastTerm) {
+          html += '<div class="grade-term">' + esc(termLabel) + '</div>';
+          lastTerm = termLabel;
+        }
+        var items = Array.isArray(g.items) ? g.items : [];
+        var courseName = '';
+        items.forEach(function(it){ if (!courseName && /kcmc|course/i.test(it.k)) courseName = it.v; });
+        html += '<div class="grade-card">';
+        html += '<div class="grade-head"><b>' + esc(courseName || '教学班 ' + (g.kcdm || '')) + '</b>' + (courseName && g.kcdm ? '<span>' + esc(g.kcdm) + '</span>' : '') + '</div>';
+        if (!items.length) {
+          html += '<div class="grade-empty">该教学班暂无成绩明细</div>';
+        } else {
+          html += '<div class="grade-rows">';
+          items.forEach(function(it){
+            if (/kcmc|course/i.test(it.k) && it.v === courseName) return;
+            html += '<div class="grade-row"><span>' + esc(gradeLabel(it.k)) + '</span><b>' + esc(it.v) + '</b></div>';
+          });
+          html += '</div>';
+        }
+        html += '</div>';
+      });
+      html += '<p class="field-hint">成绩字段由各校教务配置决定，这里按接口原始字段做宽松展示，具体以学校教务系统为准。</p>';
+    }
+    openSheet(html);
+    $('sheetClose').onclick = closeSheet;
+  }
+
+  /* ---------------- 校历与周次 ---------------- */
+  function parseYmd(s){
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || '');
+    return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null;
+  }
+  function fmtMd(d){ return (d.getMonth() + 1) + '月' + d.getDate() + '日'; }
+  function openCalendar(){
+    if (!hasBridge() || !window.QingNingSync.calendar) { toast('校历查询在手机 App 内可用'); return; }
+    var acc = getAccount();
+    if (!acc.user || !acc.pass) { toast('请先在「导入」里填学号密码并同步一次'); return; }
+    openSheet(
+      '<div class="sheet-title"><span>校历与周次</span><button class="sheet-close" id="sheetClose" aria-label="关闭">✕</button></div>' +
+      '<p class="sheet-desc" id="calLoading">正在查询学期校历与当前周，请稍等…</p>'
+    );
+    $('sheetClose').onclick = closeSheet;
+    setTimeout(function(){
+      var res;
+      try { res = JSON.parse(window.QingNingSync.calendar(acc.user, acc.pass)); } catch (e) { res = { ok: false, msg: '查询校历失败：' + (e && e.message ? e.message : e) }; }
+      renderCalendar(res);
+    }, 80);
+  }
+  function renderCalendar(res){
+    var html = '<div class="sheet-title"><span>校历与周次</span><button class="sheet-close" id="sheetClose" aria-label="关闭">✕</button></div>';
+    if (!res || !res.ok) {
+      html += '<div class="preview err">' + esc((res && res.msg) || '查询校历失败，请检查网络后重试') + '</div>';
+    } else {
+      var termLabel = res.currentTermName || res.currentTerm || '';
+      if (termLabel) html += '<p class="sheet-desc">当前学期：<b>' + esc(termLabel) + '</b>' + (res.currentWeek ? ' · 现在是第 ' + res.currentWeek + ' 周' : '') + (res.maxWeek ? ' · 共 ' + res.maxWeek + ' 周' : '') + '</p>';
+      if (Array.isArray(res.terms) && res.terms.length > 1) {
+        html += '<div class="cal-terms">' + res.terms.map(function(t){
+          return '<span class="cal-term' + (t.current ? ' on' : '') + '">' + esc(t.mc || t.dm) + '</span>';
+        }).join('') + '</div>';
+      }
+      var base = parseYmd(res.startDate);
+      if (!base) {
+        html += '<div class="exam-empty">接口没有返回开学日期<br><span style="font-size:11px">可以在设置里手动填写「开学第一周周一」</span></div>';
+        if (termLabel) html += '<p class="field-hint">已识别当前学期：' + esc(termLabel) + '，可用于在「导入」里填写学期代码。</p>';
+      } else {
+        if (!state.semesterStart || state.semesterStart !== res.startDate) {
+          state.semesterStart = res.startDate;
+          var nw = calcCurrentWeek(); if (nw) state.week = nw;
+          save(); render();
+        }
+        var maxW = res.maxWeek || 20;
+        html += '<p class="sheet-desc">开学第一周周一：<b>' + esc(res.startDate) + '</b>（已按校历自动校准）· 点任意一周跳到该周课表</p>';
+        html += '<div class="cal-list">';
+        for (var w = 1; w <= maxW; w++) {
+          var s = new Date(base.getFullYear(), base.getMonth(), base.getDate() + (w - 1) * 7);
+          var e = new Date(s.getFullYear(), s.getMonth(), s.getDate() + 6);
+          var isCur = w === res.currentWeek, isView = w === state.week;
+          var n = state.courses.filter(function(c){ return c.weeks.indexOf(w) >= 0; }).length;
+          html += '<div class="cal-row' + (isCur ? ' cur' : '') + (isView ? ' viewing' : '') + '">' +
+            '<div class="cal-week"><b>第 ' + w + ' 周</b>' + (isCur ? '<span class="cal-tag">本周</span>' : '') + '</div>' +
+            '<div class="cal-date">' + fmtMd(s) + ' - ' + fmtMd(e) + ' · ' + n + ' 门课</div>' +
+            '<button class="mini-btn" data-cal-week="' + w + '">查看</button></div>';
+        }
+        html += '</div>';
+      }
+    }
+    openSheet(html);
+    $('sheetClose').onclick = closeSheet;
+    Array.prototype.forEach.call(sheetBody.querySelectorAll('[data-cal-week]'), function(b){
+      b.onclick = function(){ state.week = clampWeek(+b.dataset.calWeek); save(); closeSheet(); render(); toast('已跳到第 ' + state.week + ' 周'); };
+    });
+  }
+
   function shareTimetableImage(){
     var week = state.week;
     var list = state.courses.filter(function(c){ return c.weeks.indexOf(week) >= 0; });
     if (!list.length) { toast('这一周没有课，换一周再试'); return; }
-    var dark = isDark();
-    var col = dark ? { bg:'#0F1A16', card:'#16241F', line:'#243A31', ink:'#E8F3EE', ink2:'#B5CCC2', muted:'#7E9A8F', head:'#1B3028', accent:'#2FB98C' }
-                   : { bg:'#F2FAF5', card:'#FFFFFF', line:'#E4F0E9', ink:'#173A30', ink2:'#3E5C52', muted:'#87A49A', head:'#FBFEFC', accent:'#2FB98C' };
+    var theme = shareTheme || 'light';
+    var col = theme === 'dark' ? { bg:'#0F1A16', card:'#16241F', line:'#243A31', ink:'#E8F3EE', ink2:'#B5CCC2', muted:'#7E9A8F', head:'#1B3028', accent:'#2FB98C' }
+            : theme === 'lime' ? { bg:'#E3F8EE', card:'#FFFFFF', line:'#CFEADC', ink:'#114A38', ink2:'#2E6B58', muted:'#6B9888', head:'#D3F4E4', accent:'#12855F' }
+            : { bg:'#F2FAF5', card:'#FFFFFF', line:'#E4F0E9', ink:'#173A30', ink2:'#3E5C52', muted:'#87A49A', head:'#FBFEFC', accent:'#2FB98C' };
     var W = 1080, padX = 28, leftW = 66, headH = 150, dayH = 74, rowH = 112, rows = 12;
     var gridW = W - padX * 2, colW = (gridW - leftW) / 7;
     var gridTop = headH - 20;
@@ -1723,13 +2481,18 @@ html[data-theme="dark"] .ub-btn{background:#201B0B;color:#F0D67A}
       g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath();
     }
     g.fillStyle = col.bg; g.fillRect(0, 0, W, H);
+    if (theme === 'lime') {
+      var grd = g.createLinearGradient(0, 0, W, H);
+      grd.addColorStop(0, 'rgba(84,210,160,.20)'); grd.addColorStop(0.5, 'rgba(255,255,255,0)'); grd.addColorStop(1, 'rgba(120,210,255,.16)');
+      g.fillStyle = grd; g.fillRect(0, 0, W, H);
+    }
     g.textBaseline = 'middle';
     g.textAlign = 'left';
     g.fillStyle = col.ink; g.font = '800 50px "PingFang SC","Microsoft YaHei",sans-serif';
     g.fillText('青柠课表', padX, 62);
     g.fillStyle = col.muted; g.font = '400 26px "PingFang SC","Microsoft YaHei",sans-serif';
     var cwNow = calcCurrentWeek();
-    g.fillText('烟台南山学院 · 第 ' + week + ' 周' + (week === cwNow ? '（本周）' : '') + ' · ' + list.length + ' 门课', padX, 114);
+    g.fillText(APP_CONFIG.schoolName + ' · 第 ' + week + ' 周' + (week === cwNow ? '（本周）' : '') + ' · ' + list.length + ' 门课', padX, 114);
     var now = new Date();
     g.textAlign = 'right';
     g.fillText(now.getFullYear() + '.' + (now.getMonth() + 1) + '.' + now.getDate(), W - padX, 114);
@@ -1937,7 +2700,7 @@ html[data-theme="dark"] .ub-btn{background:#201B0B;color:#F0D67A}
     return {
       id: uid(), name: n.name, teacher: n.teacher || '', room: n.room || '',
       day: +n.day, start: +n.start, end: +n.end, weeks: n.weeks.slice(),
-      manual: !!n.manual, pinned: !!n.pinned
+      manual: !!n.manual, pinned: !!n.pinned, demo: !!n.demo
     };
   }
 
@@ -1947,12 +2710,14 @@ html[data-theme="dark"] .ub-btn{background:#201B0B;color:#F0D67A}
 
   function applyReplace(){
     if (!pendingImport || !pendingImport.length) return;
+    snapshotBeforeChange('替换导入课表');
     state.courses = pendingImport.map(freshCourse);
     finishImport('已导入 ' + state.courses.length + ' 条');
   }
 
   function applyMerge(){
     if (!pendingImport || !pendingImport.length) return;
+    snapshotBeforeChange('追加导入课程');
     var have = {};
     state.courses.forEach(function(c){ have[courseKeyFull(c)] = 1; });
     var added = 0, skipped = 0;
@@ -1967,6 +2732,7 @@ html[data-theme="dark"] .ub-btn{background:#201B0B;color:#F0D67A}
   /* 应用更新：按新课表同步自动课程，保留 manual / pinned 的课程 */
   function applyUpdate(){
     if (!pendingImport || !pendingImport.length) return;
+    snapshotBeforeChange('更新课表');
     var kept = state.courses.filter(function(c){ return c.manual || c.pinned; });
     var autoOld = state.courses.filter(function(c){ return !c.manual && !c.pinned; });
     var oldMap = {};
@@ -1983,7 +2749,7 @@ html[data-theme="dark"] .ub-btn{background:#201B0B;color:#F0D67A}
         next.push({
           id: e.id, name: n.name, teacher: n.teacher || '', room: n.room || '',
           day: +n.day, start: +n.start, end: +n.end, weeks: n.weeks.slice(),
-          manual: false, pinned: false
+          manual: false, pinned: false, demo: false
         });
       } else {
         next.push(freshCourse(n));
@@ -2007,6 +2773,9 @@ html[data-theme="dark"] .ub-btn{background:#201B0B;color:#F0D67A}
   $('updateBanner').onclick = openImportWithAuto;
   $('emptyImport').onclick = openImport;
   $('emptyAdd').onclick = function(){ openForm(null); };
+  if ($('emptyDemo')) $('emptyDemo').onclick = loadDemoCourses;
+  if ($('btnSearch')) $('btnSearch').onclick = openSearch;
+  if ($('appUpdateBanner')) $('appUpdateBanner').onclick = function(){ if (latestAppUpdate) openAppUpdateSheet(latestAppUpdate); };
   $('weekPill').onclick = openWeekPicker;
   $('weekPrev').onclick = function(){
     if (state.week <= 1) { toast('已经是第 1 周啦'); return; }
@@ -2045,6 +2814,7 @@ html[data-theme="dark"] .ub-btn{background:#201B0B;color:#F0D67A}
   render();
   pushNativeState();
   maybeAutoCheck();
+  maybeCheckAppUpdate();
 })();
 </script>
 </body>

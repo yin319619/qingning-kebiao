@@ -78,7 +78,7 @@ jobs:
           echo "Building $TAG (versionName=$VERSION_NAME versionCode=$VERSION_CODE)"
           export VERSION_NAME VERSION_CODE
           cd android
-          ./build.sh
+          bash build.sh
           mkdir -p ../dist
           cp "build/青柠课表.apk" "../dist/QingNing-Kebiao-${TAG}.apk"
           cp ../web/index.html "../dist/QingNing-Kebiao-${TAG}-web.html"

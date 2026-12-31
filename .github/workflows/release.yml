@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: '要发布的版本号（例如 v3.0）'
+        description: '要发布的版本号（例如 v3.0.1）'
         required: true
         type: string
 
@@ -83,6 +83,15 @@ jobs:
           cp "build/青柠课表.apk" "../dist/QingNing-Kebiao-${TAG}.apk"
           cp ../web/index.html "../dist/QingNing-Kebiao-${TAG}-web.html"
 
+      - name: Render release body
+        run: |
+          set -euo pipefail
+          TAG="${{ github.event.inputs.tag || github.ref_name }}"
+          NOTES="docs/release/notes-${TAG}.md"
+          ARGS=(--tag "$TAG" --apk "dist/QingNing-Kebiao-${TAG}.apk" --web "dist/QingNing-Kebiao-${TAG}-web.html" --out dist/release-body.md)
+          if [ -f "$NOTES" ]; then ARGS+=(--notes "$NOTES"); fi
+          python3 scripts/render_release.py "${ARGS[@]}"
+
       - name: Upload build artifacts
         uses: actions/upload-artifact@v4
         with:
@@ -97,9 +106,10 @@ jobs:
           TAG="${{ github.event.inputs.tag || github.ref_name }}"
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" "dist/QingNing-Kebiao-${TAG}.apk" "dist/QingNing-Kebiao-${TAG}-web.html" --clobber
+            gh release edit "$TAG" --notes-file dist/release-body.md
           else
             gh release create "$TAG" "dist/QingNing-Kebiao-${TAG}.apk" "dist/QingNing-Kebiao-${TAG}-web.html" \
               --target "$GITHUB_SHA" \
               --title "青柠课表 $TAG" \
-              --generate-notes
+              --notes-file dist/release-body.md
           fi

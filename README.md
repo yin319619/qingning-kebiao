@@ -11,8 +11,9 @@
   <img src="docs/screenshots/update_banner.png" width="30%" alt="自动检查更新">
 </p>
 
-## v3.0 功能
+## v3.0.1 功能
 
+- **全新图标**：青柠切片 × 课表网格，支持 Android 8+ 自适应图标，多密度资源齐全
 - **周课表**：周一～周日 × 12 节，自动定位当前教学周，支持左右切周、「回到本周」、周次快速选择、输入周次直接跳转
 - **在线同步新课表**（App 内）：填学号 + 喜鹊儿密码 + 学期代码，直接拉取整学期课表（按周遍历 `getKb`，自动合并同一门课的周次，支持单双周与调补课）
 - **差异预览**：同步/导入后先列出新增、变更、移除，确认后「应用更新」才写入；支持追加导入、完全替换
@@ -55,6 +56,8 @@
 ├── crawler/                电脑端课表爬虫（Python，纯 API）
 ├── docs/
 │   ├── PRIVACY.md          隐私与数据说明 / 权限 / 免责声明
+│   ├── brand/              应用图标源文件与 512px 预览图
+│   ├── release/            Release 美化模板、Banner、预览截图与版本说明
 │   └── screenshots/        README 截图
 ├── tests/                  网页与构建回归测试
 └── .github/workflows/      GitHub Actions：推送 v* 标签自动构建签名 APK 并发布 Release

@@ -20,7 +20,7 @@
 
   /* App 与发布配置：换学校 / 仓库时只改这里；原生端对应 SchoolConfig.java */
   var APP_CONFIG = {
-    name: '青柠课表', schoolName: '烟台南山学院', schoolCode: '12332', version: '3.0',
+    name: '青柠课表', schoolName: '烟台南山学院', schoolCode: '12332', version: '3.0.1',
     repo: 'yin319619/qingning-kebiao',
     releasePage: 'https://github.com/yin319619/qingning-kebiao/releases/latest',
     repoPage: 'https://github.com/yin319619/qingning-kebiao',
